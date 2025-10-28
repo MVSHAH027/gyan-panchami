@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>જ્ઞાન પંચમ ફ્લેશકાર્ડ્સ</title>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+Gujarati:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Vibrant color palette */
+            --c1: #0077b6; /* Blue */
+            --c2: #00b4d8; /* Light Blue */
+            --c3: #ff8c00; /* Dark Orange */
+            --c4: #f9c74f; /* Yellow */
+            --c5: #90be6d; /* Green */
+            --c6: #43aa8b; /* Teal */
+            --c7: #f94144; /* Red */
+            --c8: #6a0572; /* Purple */
+            
+            --bg-light: #fefefe;
+            --bg-dark: #2c3e50;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --border-light: #eeeeee;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        .header {
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            color: var(--text-light);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        /* --- Language Switcher --- */
+        .lang-switcher {
+            text-align: center;
+            padding: 20px 10px;
+            background-color: var(--bg-light);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin: 15px;
+            border-radius: 12px;
+        }
+
+        .lang-switcher button {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            background-color: #e0e0e0;
+            color: var(--text-dark);
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+
+        .lang-switcher button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-switcher button.active {
+            background-color: var(--c1);
+            color: var(--text-light);
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 119, 182, 0.4);
+        }
+
+        /* --- Flashcard Container --- */
+        .container {
+            padding: 10px 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Flashcard Styling --- */
+        .flashcard {
+            background-color: transparent;
+            width: 100%;
+            min-height: 200px;
+            margin-bottom: 20px;
+            perspective: 1000px; /* For 3D flip effect */
+            border-radius: 15px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+            transition: transform 0.7s;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+        }
+
+        /* Flipped state */
+        .flashcard-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-sizing: border-box; /* Ensures padding doesn't break layout */
+            cursor: pointer;
+        }
+
+        .flashcard-front {
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .flashcard-back {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .card-question,
+        .card-answer {
+            margin: 0;
+            text-align: center;
+        }
+        
+        .card-instruction {
+            font-size: 0.8rem;
+            font-weight: 400;
+            position: absolute;
+            bottom: 15px;
+            opacity: 0.8;
+        }
+
+        /* Assigning colors to card fronts */
+        .flashcard:nth-child(8n+1) .flashcard-front { background: linear-gradient(135deg, var(--c1), var(--c2)); }
+        .flashcard:nth-child(8n+2) .flashcard-front { background: linear-gradient(135deg, var(--c3), var(--c4)); }
+        .flashcard:nth-child(8n+3) .flashcard-front { background: linear-gradient(135deg, var(--c5), var(--c6)); }
+        .flashcard:nth-child(8n+4) .flashcard-front { background: linear-gradient(135deg, var(--c7), #f77f00); }
+        .flashcard:nth-child(8n+5) .flashcard-front { background: linear-gradient(135deg, var(--c8), #a663cc); }
+        .flashcard:nth-child(8n+6) .flashcard-front { background: linear-gradient(135deg, var(--c6), #56ab91); }
+        .flashcard:nth-child(8n+7) .flashcard-front { background: linear-gradient(135deg, var(--c2), #ade8f4); }
+        .flashcard:nth-child(8n+8) .flashcard-front { background: linear-gradient(135deg, var(--c4), #fde18a); }
+
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 20px;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-size: 0.95em;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <h1 id="page-title">જ્ઞાન પંચમ ફ્લેશકાર્ડ્સ</h1>
+    </header>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button id="btn-gu" class="active" onclick="changeLanguage('gu')">ગુજરાતી</button>
+        <button id="btn-hi" onclick="changeLanguage('hi')">हिन्दी</button>
+        <button id="btn-en" onclick="changeLanguage('en')">English</button>
+    </div>
+
+    <!-- Flashcards Container -->
+    <main class="container" id="flashcard-container">
+        <!-- Flashcards will be dynamically generated here by JavaScript -->
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p id="footer-name">મનીષ વી. શાહ</p>
+        <p>WhatsApp: 94299 26447</p>
+        <p>(વડોદરા)</p>
+    </footer>
+
+    <script>
+        // --- CONTENT DATABASE ---
+        
+        // This object holds all the text content for easy language switching
+        const siteContent = {
+            'gu': {
+                title: 'જ્ઞાન પંચમ ફ્લેશકાર્ડ્સ',
+                footerName: 'મનીષ વી. શાહ',
+                cardInstruction: '(જવાબ જોવા માટે ક્લિક કરો)'
+            },
+            'hi': {
+                title: 'ज्ञान पंचम फ्लैशकार्ड्स',
+                footerName: 'मनीष वी. शाह',
+                cardInstruction: '(उत्तर देखने के लिए क्लिक करें)'
+            },
+            'en': {
+                title: 'Gyan Pancham Flashcards',
+                footerName: 'Manish V. Shah',
+                cardInstruction: '(Click to see answer)'
+            }
+        };
+
+        // This array holds the content for all 25 flashcards in all 3 languages
+        const allFlashcards = [
+            {
+                gu: { q: 'મોક્ષમાર્ગ શાનાથી પૂર્ણ બને છે?', a: 'જ્ઞાન અને ક્રિયા બંનેથી.' },
+                hi: { q: 'मोक्ष मार्ग किससे पूर्ण बनता है?', a: 'ज्ञान और क्रिया दोनों से।' },
+                en: { q: 'What completes the path to Moksha (liberation)?', a: 'Both Gyan (Knowledge) and Kriya (Action).' }
+            },
+            {
+                gu: { q: 'જ્ઞાન અને ક્રિયાની તુલના શાસ્ત્રમાં કોની સાથે કરી છે?', a: 'જ્ઞાન પાંગળું છે (લંગડો માણસ) અને ક્રિયા આંધળી છે (આંધળો માણસ).' },
+                hi: { q: 'ज्ञान और क्रिया की तुलना शास्त्र में किससे की गई है?', a: 'ज्ञान लंगड़ा है (लंगड़ा आदमी) और क्रिया अंधी है (अंधा आदमी)।' },
+                en: { q: 'How are Knowledge and Action compared in scriptures?', a: 'Knowledge is lame (the lame man), and Action is blind (the blind man).' }
+            },
+            {
+                gu: { q: 'શું જ્ઞાન વિનાની ક્રિયા મોક્ષ આપી શકે?', a: 'ના, ક્રિયા આંધળી છે. તેને માર્ગ દેખાતો નથી.' },
+                hi: { q: 'क्या ज्ञान के बिना क्रिया मोक्ष दे सकती है?', a: 'नहीं, क्रिया अंधी है। उसे मार्ग नहीं दिखता।' },
+                en: { q: 'Can Action without Knowledge grant liberation?', a: 'No, Action is blind. It cannot see the path.' }
+            },
+            {
+                gu: { q: 'શું ક્રિયા વિનાનું જ્ઞાન મોક્ષ આપી શકે?', a: 'ના, જ્ઞાન પાંગળું છે. તે માર્ગ પર ચાલી શકતું નથી.' },
+                hi: { q: 'क्या क्रिया के बिना ज्ञान मोक्ष दे सकता है?', a: 'नहीं, ज्ञान लंगड़ा है। वह मार्ग पर चल नहीं सकता।' },
+                en: { q: 'Can Knowledge without Action grant liberation?', a: 'No, Knowledge is lame. It cannot walk on the path.' }
+            },
+            {
+                gu: { q: 'જ્ઞાન શબ્દનો સાચો અર્થ શું છે?', a: "'માહિતી' (Information) નહીં, પણ 'ડહાપણ' (Wisdom)." },
+                hi: { q: "'ज्ञान' शब्द का सही अर्थ क्या है?", a: "'सूचना' (Information) नहीं, बल्कि 'विवेक' (Wisdom)." },
+                en: { q: "What is the true meaning of 'Gyan' (Knowledge)?", a: "Not just 'Information', but 'Wisdom'." }
+            },
+            {
+                gu: { q: "'ડહાપણ' એટલે શું?", a: 'શું કરવાથી આત્માનું હિત થાય અને શું કરવાથી અહિત થાય, તે સમજવું.' },
+                hi: { q: "'विवेक' का क्या अर्थ है?", a: 'यह समझना कि क्या करने से आत्मा का हित होता है और क्या करने से अहित।' },
+                en: { q: "What is 'Wisdom'?", a: 'Understanding what is beneficial for the soul and what is harmful.' }
+            },
+            {
+                gu: { q: 'જ્ઞાનના કેટલા પ્રકાર છે?', a: 'પાંચ: મતિજ્ઞાન, શ્રુતજ્ઞાન, અવધિજ્ઞાન, મનઃપર્યવજ્ઞાન અને કેવળજ્ઞાન.' },
+                hi: { q: 'ज्ञान के कितने प्रकार हैं?', a: 'पाँच: मतिज्ञान, श्रुतज्ञान, अवधिज्ञान, मनःपर्यवज्ञान और केवलज्ञान।' },
+                en: { q: 'How many types of Knowledge are there?', a: 'Five: Mati-gyan, Shrut-gyan, Avadhi-gyan, Manahparyav-gyan, and Keval-gyan.' }
+            },
+            {
+                gu: { q: 'જ્ઞાન ક્યાં રહે છે, પુસ્તકમાં કે આત્મામાં?', a: 'જ્ઞાન એ આત્માનો ગુણ છે અને આત્મામાં જ રહે છે.' },
+                hi: { q: 'ज्ञान कहाँ रहता है, पुस्तक में या आत्मा में?', a: 'ज्ञान आत्मा का गुण है और आत्मा में ही रहता है।' },
+                en: { q: 'Where does Knowledge reside, in books or in the soul?', a: 'Knowledge is a quality of the soul and resides within the soul.' }
+            },
+            {
+                gu: { q: 'પુસ્તકોમાં રહેલા જ્ઞાનને શું કહેવાય?', a: 'દ્રવ્યશ્રુત (Dravya Shrut).' },
+                hi: { q: 'पुस्तकों में स्थित ज्ञान को क्या कहते हैं?', a: 'द्रव्यश्रुत (Dravya Shrut).' },
+                en: { q: 'What is the knowledge contained in books called?', a: 'Dravya Shrut (Material/Physical Knowledge).' }
+            },
+            {
+                gu: { q: 'આત્મામાં રહેલા જ્ઞાનને શું કહેવાય?', a: 'ભાવશ્રુત (Bhav Shrut).' },
+                hi: { q: 'आत्मा में स्थित ज्ञान को क्या कहते हैं?', a: 'भावश्रुत (Bhav Shrut).' },
+                en: { q: 'What is the knowledge residing in the soul called?', a: 'Bhav Shrut (Internalized/Spiritual Knowledge).' }
+            },
+            {
+                gu: { q: "'દ્રવ્યશ્રુત' અને 'ભાવશ્રુત' માંથી શું વધારે મહત્વનું છે?", a: 'ભાવશ્રુત (આત્માનું જ્ઞાન), કારણ કે દ્રવ્યશ્રુત (પુસ્તક) તો માત્ર માધ્યમ છે.' },
+                hi: { q: "'द्रव्यश्रुत' और 'भावश्रुत' में से अधिक महत्वपूर्ण क्या है?", a: 'भावश्रुत (आत्मा का ज्ञान), क्योंकि द्रव्यश्रुत (पुस्तक) तो केवल माध्यम है।' },
+                en: { q: "Between 'Dravya Shrut' and 'Bhav Shrut', which is more important?", a: 'Bhav Shrut (knowledge of the soul), because Dravya Shrut (books) is only a medium.' }
+            },
+            {
+                gu: { q: 'જ્ઞાન કોની પાસેથી મેળવવું જોઈએ?', a: 'જ્ઞાની ગુરૂ પાસેથી.' },
+                hi: { q: 'ज्ञान किससे प्राप्त करना चाहिए?', a: 'ज्ञानी गुरु से।' },
+                en: { q: 'From whom should one acquire knowledge?', a: 'From a Gyani Guru (wise teacher).' }
+            },
+            {
+                gu: { q: "'સૂત્ર' (શબ્દ) અને 'અર્થ' (મતલબ) માંથી શું મહાન છે?", a: 'અર્થ (મતલબ), કારણ કે અર્થના આધારે સૂત્ર બને છે.' },
+                hi: { q: "'सूत्र' (शब्द) और 'अर्थ' (मतलब) में से क्या महान है?", a: 'अर्थ (मतलब), क्योंकि अर्थ के आधार पर सूत्र बनते हैं।' },
+                en: { q: "Between 'Sutra' (text) and 'Artha' (meaning), which is greater?", a: 'Artha (meaning), because the text is created based on the meaning.' }
+            },
+            {
+                gu: { q: 'અજ્ઞાનના કેટલા પ્રકાર છે?', a: 'બે: ૧. જ્ઞાનનો અભાવ (ખબર ન હોવી) અને ૨. વિપરીત જ્ઞાન (ઊંધું જ્ઞાન).' },
+                hi: { q: 'अज्ञान के कितने प्रकार हैं?', a: 'दो: १. ज्ञान का अभाव (पता न होना) और २. विपरीत ज्ञान (उल्टा ज्ञान)।' },
+                en: { q: "How many types of 'Agyan' (Ignorance) are there?", a: 'Two: 1. Lack of knowledge (not knowing) and 2. Contrary knowledge (wrong belief).' }
+            },
+            {
+                gu: { q: 'કયું અજ્ઞાન વધારે નુકસાનકારી છે?', a: 'વિપરીત જ્ઞાન (ઊંધું જ્ઞાન), કારણ કે તે જીવને ખોટા માર્ગે લઈ જાય છે.' },
+                hi: { q: 'कौन सा अज्ञान अधिक हानिकारक है?', a: 'विपरीत ज्ञान (उल्टा ज्ञान), क्योंकि यह जीव को गलत मार्ग पर ले जाता है।' },
+                en: { q: 'Which ignorance is more harmful?', a: 'Contrary knowledge, as it leads the soul down the wrong path.' }
+            },
+            {
+                gu: { q: "'સમકિતી' (સાચી શ્રદ્ધાવાળો) નું જ્ઞાન કેવું હોય છે?", a: "તેનું બધું જ્ઞાન 'સમ્યગ્ જ્ઞાન' ગણાય છે." },
+                hi: { q: "'समकिती' (सही श्रद्धा वाले) का ज्ञान कैसा होता है?", a: "उसका सारा ज्ञान 'सम्यक् ज्ञान' माना जाता है।" },
+                en: { q: "What is the nature of a 'Samkiti's' (one with right belief) knowledge?", a: "All their knowledge is considered 'Samyak Gyan' (Right Knowledge)." }
+            },
+            {
+                gu: { q: "'મિથ્યાત્વી' (ખોટી શ્રદ્ધાવાળો) નું જ્ઞાન કેવું હોય છે?", a: "તેનું બધું જ્ઞાન 'અજ્ઞાન' (મિથ્યાજ્ઞાન) ગણાય છે." },
+                hi: { q: "'मिथ्यात्वी' (गलत श्रद्धा वाले) का ज्ञान कैसा होता है?", a: "उसका सारा ज्ञान 'अज्ञान' (मिथ्याज्ञान) माना जाता है।" },
+                en: { q: "What is the nature of a 'Mithyatvi's' (one with wrong belief) knowledge?", a: "All their knowledge is considered 'Agyan' (Ignorance/Wrong Knowledge)." }
+            },
+            {
+                gu: { q: 'જગતની માહિતી હોવી, એ કયા પ્રકારનું જ્ઞાન છે?', a: 'પહેલો પ્રકાર: વિષય-પ્રતિભાસ જ્ઞાન. આનું આધ્યાત્મિક મૂલ્ય નથી.' },
+                hi: { q: 'दुनिया की जानकारी होना, यह किस प्रकार का ज्ञान है?', a: 'पहला प्रकार: विषय-प्रतिभास ज्ञान। इसका कोई आध्यात्मिक मूल्य नहीं है।' },
+                en: { q: 'What type of knowledge is having worldly information?', a: 'The first type: Vishay-pratibhas Gyan. It has no spiritual value.' }
+            },
+            {
+                gu: { q: '"આ કરવાથી મારા આત્માનું હિત/અહિત થશે" - એવું જ્ઞાન કયું છે?', a: 'બીજો પ્રકાર: આત્મ-પરિણતિમત્ જ્ઞાન. આ જ સાચું જ્ઞાન છે.' },
+                hi: { q: '"ऐसा करने से मेरी आत्मा का हित/अहित होगा" - यह कौन सा ज्ञान है?', a: 'दूसरा प्रकार: आत्म-परिणतिमत् ज्ञान। यही सच्चा ज्ञान है।' },
+                en: { q: 'What is the knowledge "Doing this will benefit/harm my soul"?', a: 'The second type: Aatma-parinamitmat Gyan. This is true knowledge.' }
+            },
+            {
+                gu: { q: 'જે જ્ઞાન આચરણમાં ઉતરે, તેને શું કહેવાય?', a: 'ત્રીજો પ્રકાર: તત્ત્વ-સંવેદન જ્ઞાન.' },
+                hi: { q: 'जो ज्ञान आचरण में बदल जाता है, उसे क्या कहते हैं?', a: 'तीसरा प्रकार: तत्त्व-संवेदन ज्ञान।' },
+                en: { q: 'What is knowledge that translates into conduct called?', a: 'The third type: Tattva-samvedan Gyan.' }
+            },
+            {
+                gu: { q: 'જ્ઞાની અને અજ્ઞાનીની તુલના મહો. યશોવિજયજી મ. એ કોની સાથે કરી છે?', a: 'જ્ઞાની = માનસરોવરનો હંસ. અજ્ઞાની = વિષ્ટા ચૂંથતું ભૂંડ.' },
+                hi: { q: 'ज्ञानी और अज्ञानी की तुलना महो. यशोविजयजी म. ने किससे की है?', a: 'ज्ञानी = मानसरोवर का हंस। अज्ञानी = विष्ठा में लोटता सूअर।' },
+                en: { q: 'How did Maho. Yashovijayji M. compare the wise and the ignorant?', a: 'Wise = A swan in Manasarovar. Ignorant = A pig wallowing in filth.' }
+            },
+            {
+                gu: { q: 'જ્ઞાન અને ક્રિયા બંને કોના જેવા છે?', a: 'એક જ રથના બે પૈડાં જેવા.' },
+                hi: { q: 'ज्ञान और क्रिया दोनों किसके समान हैं?', a: 'एक ही रथ के दो पहियों के समान।' },
+                en: { q: 'What are Knowledge and Action both like?', a: 'Like the two wheels of a single chariot.' }
+            },
+            {
+                gu: { q: 'શું માત્ર માહિતી (Information) હોવી એ જ્ઞાન છે?', a: "ના, તે માત્ર માહિતી છે. 'ડહાપણ' (Wisdom) એ સાચું જ્ઞાન છે." },
+                hi: { q: 'क्या केवल जानकारी (Information) होना ही ज्ञान है?', a: "नहीं, वह केवल सूचना है। 'विवेक' (Wisdom) ही सच्चा ज्ञान है।" },
+                en: { q: "Is simply having 'Information' knowledge?", a: "No, that is just information. 'Wisdom' is true knowledge." }
+            },
+            {
+                gu: { q: 'જ્ઞાનની આરાધના શા માટે કરવી જોઈએ?', a: 'સમ્યગ્ જ્ઞાનની વૃદ્ધિ, નિર્મળતા અને પ્રાપ્તિ માટે.' },
+                hi: { q: 'ज्ञान की आराधना क्यों करनी चाहिए?', a: 'सम्यक् ज्ञान की वृद्धि, निर्मलता और प्राप्ति के लिए।' },
+                en: { q: 'Why should one worship/cultivate knowledge?', a: 'For the growth, purity, and attainment of Right Knowledge.' }
+            },
+            {
+                gu: { q: 'જ્ઞાનનું બહુમાન કેવી રીતે થાય?', a: 'જ્ઞાનીનું બહુમાન કરવાથી.' },
+                hi: { q: 'ज्ञान का बहुमान (सम्मान) कैसे होता है?', a: 'ज्ञानी का बहुमान (सम्मान) करने से।' },
+                en: { q: 'How is knowledge truly respected?', a: 'By respecting the knowledgeable (the Gyani).' }
+            }
+        ];
+
+
+        // --- APPLICATION LOGIC ---
+
+        // Function to create and display all flashcards
+        function createFlashcards() {
+            const container = document.getElementById('flashcard-container');
+            container.innerHTML = ''; // Clear existing cards
+            
+            allFlashcards.forEach((cardContent, index) => {
+                // Create card elements
+                const card = document.createElement('div');
+                card.className = 'flashcard';
+                
+                const cardInner = document.createElement('div');
+                cardInner.className = 'flashcard-inner';
+                
+                const cardFront = document.createElement('div');
+                cardFront.className = 'flashcard-front';
+                
+                const cardBack = document.createElement('div');
+                cardBack.className = 'flashcard-back';
+                
+                // Add content holders
+                cardFront.innerHTML = `<h3 class="card-question" data-card-index="${index}"></h3><span class="card-instruction"></span>`;
+                cardBack.innerHTML = `<p class="card-answer" data-card-index="${index}"></p>`;
+                
+                // Assemble card
+                cardInner.appendChild(cardFront);
+                cardInner.appendChild(cardBack);
+                card.appendChild(cardInner);
+                
+                // Add click listener for flip animation
+                card.addEventListener('click', () => {
+                    cardInner.classList.toggle('flipped');
+                });
+                
+                // Add card to the page
+                container.appendChild(card);
+            });
+        }
+        
+        // Function to change the language of the entire page
+        function changeLanguage(lang) {
+            if (!siteContent[lang]) lang = 'gu'; // Default to Gujarati
+
+            // Set page language attribute
+            document.documentElement.lang = lang;
+
+            // Update page title
+            document.getElementById('page-title').textContent = siteContent[lang].title;
+            
+            // Update footer
+            document.getElementById('footer-name').textContent = siteContent[lang].footerName;
+
+            // Update button active state
+            document.getElementById('btn-gu').classList.toggle('active', lang === 'gu');
+            document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            // Update all flashcards
+            allFlashcards.forEach((cardContent, index) => {
+                const qElement = document.querySelector(`.card-question[data-card-index="${index}"]`);
+                const aElement = document.querySelector(`.card-answer[data-card-index="${index}"]`);
+                const iElement = qElement.nextElementSibling; // The instruction span
+
+                if (qElement && aElement) {
+                    qElement.textContent = cardContent[lang].q;
+                    aElement.textContent = cardContent[lang].a;
+                    iElement.textContent = siteContent[lang].cardInstruction;
+                }
+            });
+            
+            // Ensure flipped cards are reset when language changes
+            document.querySelectorAll('.flashcard-inner.flipped').forEach(card => {
+                card.classList.remove('flipped');
+            });
+        }
+
+        // --- INITIALIZATION ---
+        
+        // Run when the page is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createFlashcards(); // Build the HTML for the cards
+            changeLanguage('gu'); // Set the initial language to Gujarati
+        });
+
+    </script>
+</body>
+</html>

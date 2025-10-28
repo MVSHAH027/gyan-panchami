@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>જ્ઞાન પંચમ ક્વિઝ | Gyan Pancham Quiz</title>
+    <!-- Using Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Basic Setup --- */
+        :root {
+            --primary-color: #005bbb; /* A nice, deep blue */
+            --secondary-color: #ff6a00; /* A vibrant orange */
+            --bg-color: #f4f7f6; /* Soft off-white */
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --light-gray: #e9ecef;
+            --correct-green: #28a745;
+            --correct-bg: #e9f7ec;
+            --wrong-red: #dc3545;
+            --wrong-bg: #fdeeee;
+            --feedback-bg: #ffffe0; /* Light yellow for explanations */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* --- Header & Footer --- */
+        .quiz-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quiz-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .lang-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .lang-btn.active {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .quiz-footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #777;
+            background-color: var(--bg-color);
+            margin-top: 20px;
+        }
+
+        /* --- Quiz Body --- */
+        .quiz-body {
+            padding: 20px;
+        }
+
+        #question-counter {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        #question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            font-size: 1rem;
+            background-color: var(--bg-color);
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-sizing: border-box; /* Important for width */
+        }
+
+        .option:hover:not(:disabled) {
+            background-color: var(--light-gray);
+            border-color: var(--primary-color);
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+
+        /* Option Feedback States */
+        .option.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-green);
+            color: var(--correct-green);
+            font-weight: 600;
+        }
+
+        .option.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-red);
+            color: var(--wrong-red);
+            font-weight: 600;
+        }
+
+        /* --- Feedback & Navigation --- */
+        .feedback-container {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--feedback-bg);
+            border: 1px solid #e6db55;
+        }
+
+        .feedback-container h4 {
+            margin: 0 0 10px 0;
+            color: #5d5700;
+        }
+        
+        #feedback-text {
+            font-size: 0.95rem;
+        }
+
+        #next-button {
+            display: none; /* Hidden by default */
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s ease;
+        }
+
+        #next-button:hover {
+            background-color: #004a9a;
+        }
+
+        /* --- Results Screen --- */
+        .results-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .results-container h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .results-container p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .results-container #next-button {
+            display: block; /* Show the button on results screen */
+            background-color: var(--secondary-color);
+        }
+        .results-container #next-button:hover {
+            background-color: #e05d00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header: Title and Language Buttons -->
+        <header class="quiz-header">
+            <div class="header-top">
+                <h1 id="quiz-title">જ્ઞાન પંચમ ક્વિઝ</h1>
+                <div class="lang-buttons">
+                    <button class="lang-btn active" onclick="changeLanguage('gu')">ગુજરાતી</button>
+                    <button class="lang-btn" onclick="changeLanguage('hi')">हिन्दी</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')">English</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quiz Body: Question, Options, Feedback -->
+        <main class="quiz-body" id="quiz-body">
+            <div id="question-counter"></div>
+            <div id="question-text">Loading question...</div>
+            <div class="options-container" id="options-container">
+                <!-- Options will be dynamically inserted here -->
+            </div>
+
+            <div class="feedback-container" id="feedback-container">
+                <h4 id="feedback-title">Explanation</h4>
+                <p id="feedback-text"></p>
+            </div>
+
+            <button id="next-button" onclick="handleNextButton()">Next Question</button>
+        </main>
+        
+        <!-- Results Screen (initially hidden) -->
+        <div class="results-container" id="results-container" style="display: none;">
+            <h2 id="results-title">Quiz Completed!</h2>
+            <p id="results-score">Your score: 0 / 30</p>
+            <!-- The "next-button" will be re-used here as "Retry" -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="quiz-footer">
+        <span id="footer-text">સંપર્ક</span>: મનીષ વી. શાહ (વડોદરા) | WhatsApp: 94299 26447
+    </footer>
+
+    <script>
+        // --- 1. QUIZ DATA ---
+        // All questions and translations are stored here
+        const quizData = {
+            'gu': [
+                { q: "જ્ઞાન ખરેખર ક્યાં રહે છે?", o: ["આત્મામાં", "પુસ્તકોમાં", "ઇન્દ્રિયોમાં", "મનમાં"], c: 0, e: "PDF મુજબ, જ્ઞાન એ આત્માનો ગુણ છે; પુસ્તકો તો માત્ર એક માધ્યમ (દ્રવ્ય-શ્રુત) છે." },
+                { q: "જ્ઞાનના કેટલા પ્રકાર છે?", o: ["બે", "ત્રણ", "પાંચ", "આઠ"], c: 2, e: "જ્ઞાનના પાંચ પ્રકાર છે: મતિ, શ્રુત, અવધિ, મનઃપર્યવ અને કેવળ જ્ઞાન." },
+                { q: "કયું જ્ઞાન પાંચ ઇન્દ્રિયોનો ઉપયોગ કરે છે?", o: ["શ્રુત જ્ઞાન", "મતિ જ્ઞાન", "અવધિ જ્ઞાન", "કેવળ જ્ઞાન"], c: 1, e: "મતિ જ્ઞાન એ ઇન્દ્રિયોથી થતું જ્ઞાન છે, જેમ કે સાકર ચાખવી કે રંગો જોવા." },
+                { q: "કયું જ્ઞાન લેખિત કે બોલાયેલા શબ્દોમાં જોવા મળે છે?", o: ["શ્રુત જ્ઞાન", "મતિ જ્ઞાન", "મનઃપર્યવ જ્ઞાન", "અવધિ જ્ઞાન"], c: 0, e: "શ્રુત જ્ઞાન એ શાસ્ત્રો કે ઉપદેશ સાંભળીને મેળવેલું જ્ઞાન છે." },
+                { q: "સંપૂર્ણ અને સર્વજ્ઞ જ્ઞાન માટે કયો શબ્દ છે?", o: ["અવધિ જ્ઞાન", "મતિ જ્ઞાન", "કેવળ જ્ઞાન", "શ્રુત જ્ઞાન"], c: 2, e: "કેવળ જ્ઞાન એ અંતિમ, સંપૂર્ણ જ્ઞાન (સર્વજ્ઞતા)ની સ્થિતિ છે." },
+                { q: "જ્ઞાનના સંદર્ભમાં પુસ્તક કે શાસ્ત્રને શું કહેવાય છે?", o: ["ભાવ-શ્રુત", "દ્રવ્ય-શ્રુત", "મતિ જ્ઞાન", "આત્મા"], c: 1, e: "દ્રવ્ય-શ્રુત એ ભૌતિક માધ્યમ છે (જેમ કે પુસ્તક), જ્યારે ભાવ-શ્રુત એ આત્મા દ્વારા સમજાયેલું વાસ્તવિક જ્ઞાન છે." },
+                { q: "આત્મા દ્વારા સમજાયેલા વાસ્તવિક જ્ઞાનને શું કહેવાય છે?", o: ["ભાવ-શ્રુત", "દ્રવ્ય-શ્રુત", "પુસ્તક જ્ઞાન", "ઇન્દ્રિય જ્ઞાન"], c: 0, e: "ભાવ-શ્રુત એ આંતરિક સમજણ છે, જે દ્રવ્ય-શ્રુત (પુસ્તક) કરતાં વધુ મહત્વપૂર્ણ છે." },
+                { q: "સરખામણીમાં, જ્ઞાન (Gyan) વગરની ક્રિયા (Kriya) કેવી છે?", o: ["પાંગળી", "આંધળી", "બહેરી", "શ્રીમંત"], c: 1, e: "ક્રિયા 'આંધળી' છે (તે ચાલી શકે છે પણ ક્યાં જવું તે ખબર નથી) અને જ્ઞાન 'પાંગળું' છે (તે રસ્તો જાણે છે પણ ચાલી શકતું નથી)." },
+                { q: "સરખામણીમાં, ક્રિયા (Kriya) વગરનું જ્ઞાન (Gyan) કેવું છે?", o: ["પાંગળું", "આંધળું", "મૂંગું", "ગરીબ"], c: 0, e: "જ્ઞાન 'પાંગળું' છે (તે રસ્તો જાણે છે પણ તેના પર ચાલી શકતું નથી)." },
+                { q: "મોક્ષના માર્ગ માટે શું જરૂરી છે?", o: ["ફક્ત જ્ઞાન", "ફક્ત ક્રિયા", "જ્ઞાન અને ક્રિયા બંને", "એક પણ નહીં"], c: 2, e: "મોક્ષનો માર્ગ જ્ઞાન અને સાચી ક્રિયા બંનેના સંયોજનથી જ પૂર્ણ થાય છે." },
+                { q: "કયા પ્રકારનું 'અજ્ઞાન' સૌથી વધુ નુકસાનકારક છે?", o: ["કંઈક ન જાણવું", "ઊંધું/વિપરીત જ્ઞાન", "ભૂલી જવું", "ન વાંચવું"], c: 1, e: "વિપરીત જ્ઞાન (મિથ્યા જ્ઞાન), જેમ કે ધર્મને અધર્મ માનવો, તે સૌથી નુકસાનકારક છે કારણ કે તે ખોટા માર્ગે દોરે છે." },
+                { q: "કયા પ્રકારનું 'અજ્ઞાન' મોક્ષમાં મોટો અવરોધ નથી?", o: ["કોઈ તથ્ય ન જાણવું", "વિપરીત જ્ઞાન", "જ્ઞાનનો અનાદર", "બધા નુકસાનકારક છે"], c: 0, e: "માત્ર માહિતીનો અભાવ (જેમ કે દુન્યવી તથ્ય ન જાણવું) મોક્ષને અટકાવતું નથી, જો વ્યક્તિ જ્ઞાની પ્રત્યે સમર્પિત હોય." },
+                { q: "માસતૂષ મુનિને મર્યાદિત જ્ઞાન હોવા છતાં મોક્ષ કેમ મળ્યો?", o: ["તેમણે ઘણો અભ્યાસ કર્યો", "તેઓ તેમના જ્ઞાની ગુરુને સમર્પિત હતા", "તેમણે ઘણા ઉપવાસ કર્યા", "તેઓ રાજા હતા"], c: 1, e: "તેમને 'મા રુષ, મા તુષ' પણ યાદ નહોતું, છતાં તેઓ જ્ઞાની ગુરુને સંપૂર્ણ સમર્પિત હોવાથી મોક્ષ પામ્યા." },
+                { q: "'સમકિતી' (સાચી શ્રદ્ધાવાળા) માટે, દુન્યવી જ્ઞાન પણ શું ગણાય છે?", o: ["જ્ઞાન", "અજ્ઞાન", "નકામું", "નુકસાનકારક"], c: 0, e: "કારણ કે સમકિતી તમામ જ્ઞાનનો ઉપયોગ આત્માના હિત માટે કરે છે, તે બધું 'જ્ઞાન' બની જાય છે." },
+                { q: "'મિથ્યાત્વી' (ખોટી શ્રદ્ધાવાળા) માટે, શાસ્ત્રોનું જ્ઞાન પણ શું છે?", o: ["જ્ઞાન", "અજ્ઞાન", "ઉપયોગી", "મોક્ષકારક"], c: 1, e: "કારણ કે મિથ્યાત્વી જ્ઞાનનો દુરુપયોગ કરે છે, તે 'અજ્ઞાન' (વિપરીત જ્ઞાન) જ રહે છે." },
+                { q: "'આ ૨૦૦૦ રૂપિયાની નોટ છે' એ જાણવું એ કયા પ્રકારનું જ્ઞાન છે?", o: ["વિષય-પ્રતિભાસ", "આત્મ-પરિણતિમત્", "તત્ત્વ-સંવેદન", "કેવળ જ્ઞાન"], c: 0, e: "આ 'વિષય-પ્રતિભાસ' એટલે કે માત્ર માહિતીનું જ્ઞાન છે, જેનું કોઈ આધ્યાત્મિક મૂલ્ય નથી." },
+                { q: "'આ નોટ લેવાથી મારો રાગ વધશે' એ જાણવું એ કયો પ્રકાર છે?", o: ["વિષય-પ્રતિભાસ", "આત્મ-પરિણતિમત્", "તત્ત્વ-સંવેદન", "અજ્ઞાન"], c: 1, e: "આ 'આત્મ-પરિણતિમત્' એટલે કે આત્માલક્ષી જ્ઞાન છે, જ્યાં વ્યક્તિ હિત/અહિતનો વિચાર કરે છે." },
+                { q: "નોટને નુકસાનકારક જાણીને ખરેખર છોડી દેવી એ કયો પ્રકાર છે?", o: ["વિષય-પ્રતિભાસ", "આત્મ-પરિણતિમત્", "તત્ત્વ-સંવેદન", "અજ્ઞાન"], c: 2, e: "આ 'તત્ત્વ-સંવેદન' જ્ઞાન છે, જે એટલું ઊંડું છે કે તે તરત જ સાચા આચરણ (ચારિત્ર) માં પરિણમે છે." },
+                { q: "જે જાણે છે પણ કરતો નથી, તેની સરખામણી કોની સાથે કરાઈ છે?", o: ["ચંદનનો ભાર વહેતો ગધેડો", "માનસરોવરનો હંસ", "ભૂંડ", "આંધળો માણસ"], c: 0, e: "ગધેડો ચંદનનું વજન ઉંચકે છે, પણ તેની સુગંધ કે શીતળતાનો અનુભવ કરતો નથી." },
+                { q: "'જ્ઞાની' ની સરખામણી કોની સાથે કરવામાં આવી છે?", o: ["ગધેડો", "મોતી ખાતો હંસ", "ભૂંડ", "પાંગળો માણસ"], c: 1, e: "જ્ઞાનીની સરખામણી માનસરોવરના હંસ સાથે છે, જે ફક્ત મોતી (સાચું જ્ઞાન) જ ગ્રહણ કરે છે." },
+                { q: "જ્ઞાન પંચમીના દિવસે જ્ઞાનની સાચી આરાધના શું છે?", o: ["ફક્ત પુસ્તકોની પૂજા", "જ્ઞાની પાસેથી સાચું જ્ઞાન મેળવવાનો પ્રયાસ", "પુસ્તકો શણગારવા", "રજા માણવી"], c: 1, e: "લેખ મુજબ, સાચી આરાધના એ જ્ઞાની પાસેથી શીખવાનો સંકલ્પ કરવો તે છે, માત્ર વિધિઓ નહીં." },
+                { q: "`સૂત્ર` (શબ્દો) અને `અર્થ` (તાત્પર્ય) માંથી વધુ મહત્વનું શું છે?", o: ["સૂત્ર", "અર્થ", "બંને સમાન", "એક પણ નહીં"], c: 1, e: "`અર્થ` (તાત્પર્ય) મુખ્ય છે. તીર્થંકરો દ્વારા અપાયેલા `અર્થ`ને સાચવવા માટે ગણધરોએ `સૂત્ર` (શબ્દો) ની રચના કરી." },
+                { q: "`સૂત્ર` (શાસ્ત્રો) ની રચના કોણ કરે છે?", o: ["તીર્થંકરો", "ગણધરો", "શ્રાવકો", "દેવો"], c: 1, e: "તીર્થંકરો `અર્થ` (તાત્પર્ય) આપે છે, અને ગણધરો તે અર્થને રજૂ કરવા `સૂત્ર` (શબ્દો) ની રચના કરે છે." },
+                { q: "સંઘમાં નેતૃત્વ (નિશ્રા) કોનું હોવું જોઈએ?", o: ["સૌથી વડીલ (ઉંમર)", "સૌથી વડીલ (દીક્ષા)", "`જ્ઞાની` (સૌથી જ્ઞાનવાન)", "સૌથી વધુ તપસ્વી"], c: 2, e: "લેખ સ્પષ્ટપણે કહે છે કે `નિશ્રા` (માર્ગદર્શન) `ગીતાર્થ` અથવા `જ્ઞાની`ની જ હોવી જોઈએ, ભલે તે દીક્ષામાં નાના હોય." },
+                { q: "૧૨ પ્રકારના 'તપ' માં શ્રેષ્ઠ તપ કોને કહ્યો છે?", o: ["ઉપવાસ", "સ્વાધ્યાય (જ્ઞાનનો અભ્યાસ)", "મૌન", "વિહાર"], c: 1, e: "`સ્વાધ્યાય` (જ્ઞાન મેળવવાનો પુરુષાર્થ) ને ૧૨ પ્રકારના તપમાં શ્રેષ્ઠ કહ્યો છે." },
+                { q: "કયું જ્ઞાન દૂરની ભૌતિક વસ્તુઓ (રૂપી પદાર્થ) ને જોવાની શક્તિ આપે છે?", o: ["મતિ", "શ્રુત", "અવધિ", "મનઃપર્યવ"], c: 2, e: "અવધિ જ્ઞાન એ ઇન્દ્રિયોથી ન જોઈ શકાતી ભૌતિક વસ્તુઓને જોવાની દિવ્ય દ્રષ્ટિ છે." },
+                { q: "કયું જ્ઞાન વ્યક્તિને બીજાના મનના વિચારો વાંચવા દે છે?", o: ["મતિ", "શ્રુત", "અવધિ", "મનઃપર્યવ"], c: 3, e: "મનઃપર્યવ જ્ઞાન એ બીજાના મનના ભાવો અને વિચારોને જાણવાની શક્તિ છે." },
+                { q: "PDF મુજબ, જ્ઞાન કોની પાસેથી મેળવવું જોઈએ?", o: ["ફક્ત પુસ્તકોમાંથી", "જ્ઞાની ગુરુ પાસેથી", "ઇન્ટરનેટ પરથી", "ફક્ત ધ્યાનથી"], c: 1, e: "PDF ભારપૂર્વક જણાવે છે કે સાચી સમજ (`અર્થ`) જીવંત `જ્ઞાની ગુરુ` પાસેથી મળે છે, માત્ર પુસ્તકો વાંચવાથી નહીં." },
+                { q: "સાચા જ્ઞાન (ડહાપણ) માટે PDFમાં કયો અંગ્રેજી શબ્દ વપરાયો છે?", o: ["Information (માહિતી)", "Knowledge (જાણકારી)", "Wisdom (ડહાપણ)", "Intelligence (બુદ્ધિ)"], c: 2, e: "લેખ 'જ્ઞાનનું મહત્વ' સ્પષ્ટપણે Information, Knowledge અને Wisdom વચ્ચેનો ભેદ સમજાવે છે અને કહે છે કે 'જ્ઞાન'નો અર્થ 'Wisdom' (ડહાપણ) કરવો." },
+                { q: "`સૂત્ર` (શાસ્ત્ર) શબ્દ સંસ્કૃતના કયા શબ્દ પરથી આવ્યો છે?", o: ["ફૂલ", "દોરો", "અર્થ", "આત્મા"], c: 1, e: "લેખ સમજાવે છે કે `સૂત્ર` એ `દોરો` છે જે `અર્થ` રૂપી ફૂલોને માળામાં પરોવે છે." }
+            ],
+            'hi': [
+                { q: "ज्ञान वास्तव में कहाँ रहता है?", o: ["आत्मा में", "पुस्तकों में", "इन्द्रियों में", "मन में"], c: 0, e: "PDF के अनुसार, ज्ञान आत्मा का गुण है; पुस्तकें तो केवल एक माध्यम (द्रव्य-श्रुत) हैं।" },
+                { q: "ज्ञान के कितने प्रकार हैं?", o: ["दो", "तीन", "पाँच", "आठ"], c: 2, e: "ज्ञान के पाँच प्रकार हैं: मति, श्रुत, अवधि, मनःपर्यव और केवल ज्ञान।" },
+                { q: "कौन सा ज्ञान पाँच इन्द्रियों का उपयोग करता है?", o: ["श्रुत ज्ञान", "मति ज्ञान", "अवधि ज्ञान", "केवल ज्ञान"], c: 1, e: "मति ज्ञान इन्द्रियों से प्राप्त होने वाला ज्ञान है, जैसे चीनी चखना या रंग देखना।" },
+                { q: "कौन सा ज्ञान लिखित या बोले गए शब्दों में पाया जाता है?", o: ["श्रुत ज्ञान", "मति ज्ञान", "मनःपर्यव ज्ञान", "अवधि ज्ञान"], c: 0, e: "श्रुत ज्ञान वह ज्ञान है जो शास्त्रों या उपदेशों को सुनने/पढ़ने से प्राप्त होता है।" },
+                { q: "पूर्ण और सर्वज्ञ ज्ञान के लिए कौन सा शब्द है?", o: ["अवधि ज्ञान", "मति ज्ञान", "केवल ज्ञान", "श्रुत ज्ञान"], c: 2, e: "केवल ज्ञान ही अंतिम, पूर्ण ज्ञान (सर्वज्ञता) की स्थिति है।" },
+                { q: "ज्ञान के संदर्भ में किसी पुस्तक या शास्त्र को क्या कहा जाता है?", o: ["भाव-श्रुत", "द्रव्य-श्रुत", "मति ज्ञान", "आत्मा"], c: 1, e: "द्रव्य-श्रुत भौतिक माध्यम है (जैसे कि एक पुस्तक), जबकि भाव-श्रुत आत्मा द्वारा समझा गया वास्तविक ज्ञान है।" },
+                { q: "आत्मा द्वारा समझे गए वास्तविक ज्ञान को क्या कहते हैं?", o: ["भाव-श्रुत", "द्रव्य-श्रुत", "पुस्तक ज्ञान", "इंद्रिय ज्ञान"], c: 0, e: "भाव-श्रुत आंतरिक समझ है, जो 'कारण' (द्रव्य-श्रुत) से अधिक महत्वपूर्ण है।" },
+                { q: "तुलना में, ज्ञान (Gyan) के बिना क्रिया (Kriya) कैसी है?", o: ["लंगड़ी", "अंधी", "बहरी", "अमीर"], c: 1, e: "क्रिया 'अंधी' है (यह चल सकती है लेकिन नहीं जानती कि कहाँ जाना है) और ज्ञान 'लंगड़ा' है (यह रास्ता जानता है लेकिन चल नहीं सकता)।" },
+                { q: "तुलना में, क्रिया (Kriya) के बिना ज्ञान (Gyan) कैसा है?", o: ["लंगड़ा", "अंधा", "गूंगा", "गरीब"], c: 0, e: "ज्ञान 'लंगड़ा' है (यह रास्ता जानता है लेकिन उस पर चल नहीं सकता)।" },
+                { q: "मोक्ष के मार्ग के लिए क्या आवश्यक है?", o: ["केवल ज्ञान", "केवल क्रिया", "ज्ञान और क्रिया दोनों", "कोई नहीं"], c: 2, e: "मोक्ष का मार्ग ज्ञान और सही क्रिया दोनों के संयोजन से ही पूरा होता है।" },
+                { q: "किस प्रकार का 'अज्ञान' सबसे अधिक हानिकारक है?", o: ["कुछ न जानना", "विपरीत/उल्टा ज्ञान", "भूल जाना", "न पढ़ना"], c: 1, e: "विपरीत ज्ञान (मिथ्या ज्ञान), जैसे धर्म को अधर्म मानना, सबसे हानिकारक है क्योंकि यह गलत मार्ग पर ले जाता है।" },
+                { q: "किस प्रकार का 'अज्ञान' मोक्ष में बड़ी बाधा नहीं है?", o: ["किसी तथ्य को न जानना", "विपरीत ज्ञान", "ज्ञान का अनादर", "सभी हानिकारक हैं"], c: 0, e: "केवल जानकारी का अभाव (जैसे किसी सांसारिक तथ्य को न जानना) मोक्ष को नहीं रोकता, यदि व्यक्ति ज्ञानी के प्रति समर्पित हो।" },
+                { q: "मासतुष मुनि को सीमित ज्ञान के बावजूद मोक्ष क्यों मिला?", o: ["उन्होंने बहुत अध्ययन किया", "वे अपने ज्ञानी गुरु के प्रति समर्पित थे", "उन्होंने कई उपवास किए", "वे एक राजा थे"], c: 1, e: "उन्हें 'मा रुष, मा तुष' भी याद नहीं रहता था, फिर भी वे ज्ञानी गुरु के प्रति पूर्ण समर्पण के कारण मोक्ष को प्राप्त हुए।" },
+                { q: "'समकिति' (सही श्रद्धा वाले) के लिए, सांसारिक ज्ञान भी क्या माना जाता है?", o: ["ज्ञान", "अज्ञान", "बेकार", "हानिकारक"], c: 0, e: "क्योंकि एक समकिति सभी ज्ञान का उपयोग आत्मा के लाभ के लिए करता है, वह सब 'ज्ञान' बन जाता है।" },
+                { q: "'मिथ्यात्वी' (गलत श्रद्धा वाले) के लिए, शास्त्रों का ज्ञान भी क्या है?", o: ["ज्ञान", "अज्ञान", "उपयोगी", "मोक्षदायक"], c: 1, e: "क्योंकि एक मिथ्यात्वी ज्ञान की गलत व्याख्या या दुरुपयोग करता है, वह 'अज्ञान' (विपरीत ज्ञान) ही बना रहता है।" },
+                { q: "'यह २००० रुपये का नोट है' यह जानना किस प्रकार का ज्ञान है?", o: ["विषय-प्रतिभास", "आत्म-परिणतिमत्", "तत्त्व-संवेदन", "केवल ज्ञान"], c: 0, e: "यह 'विषय-प्रतिभास' या केवल सूचना ज्ञान है, जिसका कोई आध्यात्मिक मूल्य नहीं है।" },
+                { q: "'इस नोट को लेने से मेरा राग बढ़ेगा' यह जानना किस प्रकार का है?", o: ["विषय-प्रतिभास", "आत्म-परिણતિમત્", "तत्त्व-संवेदन", "अज्ञान"], c: 1, e: "यह 'आत्म-परिणतिमत्' या आत्मा-उन्मुख ज्ञान है, जहाँ व्यक्ति हित/अहित पर विचार करता है।" },
+                { q: "नोट को हानिकारक जानकर वास्तव में छोड़ देना किस प्रकार का है?", o: ["विषय-प्रतिभास", "आत्म-परिણતિમત્", "तत्त्व-संवेदन", "अज्ञान"], c: 2, e: "यह 'तत्त्व-संवेदन' ज्ञान है, जो इतना गहरा होता है कि वह तुरंत सही आचरण (चारित्र) में बदल जाता है।" },
+                { q: "जो जानता है पर करता नहीं, उसकी तुलना किससे की गई है?", o: ["चंदन का भार ढोता गधा", "मानसरोवर का हंस", "सूअर", "अंधा आदमी"], c: 1, e: "गधा चंदन का वजन उठाता है, लेकिन उसकी सुगंध या शीतलता का अनुभव नहीं करता।" },
+                { q: "'ज्ञानी' की तुलना किससे की गई है?", o: ["गधा", "मोती चुगता हंस", "सूअर", "लंगड़ा आदमी"], c: 1, e: "ज्ञानी की तुलना मानसरोवर के हंस से की गई है, जो केवल मोती (सच्चा ज्ञान) ही चुनता है।" },
+                { q: "ज्ञान पंचमी पर ज्ञान की सच्ची आराधना क्या है?", o: ["केवल पुस्तकों की पूजा", "ज्ञानी से सच्चा ज्ञान प्राप्त करने का प्रयास", "पुस्तकों को सजाना", "छुट्टी मनाना"], c: 1, e: "लेख के अनुसार, सच्ची आराधना केवल अनुष्ठान नहीं, बल्कि एक ज्ञानी से सीखने का संकल्प करना है।" },
+                { q: "`सूत्र` (शब्द) और `अर्थ` (तात्पर्य) में से अधिक महत्वपूर्ण क्या है?", o: ["सूत्र", "अर्थ", "दोनों बराबर", "कोई नहीं"], c: 1, e: "`अर्थ` (तात्पर्य) प्राथमिक है। तीर्थंकरों द्वारा दिए गए `अर्थ` को संरक्षित करने के लिए गणधरों ने `सूत्र` (शब्दों) की रचना की।" },
+                { q: "`सूत्र` (शास्त्रों) की रचना कौन करता है?", o: ["तीर्थंकर", "गणधर", "श्रावक", "देव"], c: 1, e: "तीर्थंकर 'अर्थ' (तात्पर्य) प्रदान करते हैं, और गणधर उस अर्थ को पकड़ने के लिए 'सूत्र' (शब्द) की रचना करते हैं।" },
+                { q: "संघ में नेतृत्व (निश्रा) किसका होना चाहिए?", o: ["सबसे बड़े (आयु)", "सबसे बड़े (दीक्षा)", "`ज्ञानी` (सबसे ज्ञानवान)", "सबसे तपस्वी"], c: 2, e: "लेख स्पष्ट रूप से कहता है कि 'निश्रा' (मार्गदर्शन) 'गीतार्थ' या 'ज्ञानी' की ही होनी चाहिए, भले ही वे दीक्षा में छोटे हों।" },
+                { q: "१२ प्रकार के 'तप' में से सर्वश्रेष्ठ तप किसे कहा गया है?", o: ["उपवास", "स्वाध्याय (ज्ञान का अध्ययन)", "मौन", "यात्रा"], c: 1, e: "'स्वाध्याय' (ज्ञान प्राप्त करने का प्रयास) को १२ प्रकार के तप में सर्वश्रेष्ठ कहा गया है।" },
+                { q: "कौन सा ज्ञान दूर की भौतिक वस्तुओं (रूपी पदार्थ) को देखने की शक्ति देता है?", o: ["मति", "श्रुत", "अवधि", "मनःपर्यव"], c: 2, e: "अवधि ज्ञान वह दिव्य दृष्टि है जिससे इन्द्रियों से न दिखने वाली भौतिक वस्तुओं को देखा जा सकता है।" },
+                { q: "कौन सा ज्ञान व्यक्ति को दूसरों के मन के विचार पढ़ने देता है?", o: ["मति", "श्रुत", "अवधि", "मनःपर्यव"], c: 3, e: "मनःपर्यव ज्ञान दूसरों के मन के भावों और विचारों को जानने की शक्ति है।" },
+                { q: "PDF के अनुसार, ज्ञान किससे प्राप्त करना चाहिए?", o: ["केवल पुस्तकों से", "ज्ञानी गुरु से", "इंटरनेट से", "केवल ध्यान से"], c: 1, e: "PDF इस बात पर जोर देती है कि सच्ची समझ ('अर्थ') एक जीवित 'ज्ञानी गुरु' से आती है, न कि केवल किताबें पढ़ने से।" },
+                { q: "सच्चे ज्ञान (बुद्धिमत्ता) के लिए PDF में कौन सा अंग्रेजी शब्द इस्तेमाल किया गया है?", o: ["Information (सूचना)", "Knowledge (जानकारी)", "Wisdom (बुद्धिमत्ता)", "Intelligence (होशियारी)"], c: 2, e: "लेख 'ज्ञान का महत्व' स्पष्ट रूप से Information, Knowledge, और Wisdom के बीच अंतर करता है, और कहता है कि 'ज्ञान' को 'Wisdom' (बुद्धिमत्ता) समझा जाना चाहिए।" },
+                { q: "`सूत्र` (शास्त्र) शब्द संस्कृत के किस शब्द से संबंधित है?", o: ["फूल", "धागा", "अर्थ", "आत्मा"], c: 1, e: "लेख समझाता है कि `सूत्र` एक `धागा` (दोरो) है जो `अर्थ` रूपी फूलों को एक माला में पिरोता है।" }
+            ],
+            'en': [
+                { q: "Where does knowledge (Gyan) truly reside?", o: ["In the Soul", "In Books", "In the Senses", "In the Mind"], c: 0, e: "As per the PDFs, Gyan is a quality of the Atma (soul); books are just a medium (Dravya-Shrut)." },
+                { q: "How many types of Gyan are there?", o: ["Two", "Three", "Five", "Eight"], c: 2, e: "There are five types of Gyan: Mati, Shrut, Avadhi, Manahparyav, and Keval Gyan." },
+                { q: "Which Gyan uses the five senses?", o: ["Shrut Gyan", "Mati Gyan", "Avadhi Gyan", "Keval Gyan"], c: 1, e: "Mati Gyan is sensory knowledge, like tasting sugar or seeing colors." },
+                { q: "Which Gyan is found in written or spoken words?", o: ["Shrut Gyan", "Mati Gyan", "Manahparyav Gyan", "Avadhi Gyan"], c: 0, e: "Shrut Gyan is knowledge from scriptures or hearing, which is why it's associated with books." },
+                { q: "What is the term for perfect, complete knowledge (Omniscience)?", o: ["Avadhi Gyan", "Mati Gyan", "Keval Gyan", "Shrut Gyan"], c: 2, e: "Keval Gyan is the ultimate, all-knowing state (Omniscience)." },
+                { q: "What is a book or scripture called in the context of knowledge?", o: ["Bhav-Shrut", "Dravya-Shrut", "Mati Gyan", "Atma"], c: 1, e: "Dravya-Shrut is the physical medium (like a book), while Bhav-Shrut is the actual knowledge understood by the soul." },
+                { q: "What is the *actual* knowledge understood by the soul called?", o: ["Bhav-Shrut", "Dravya-Shrut", "Pustak Gyan", "Indriya Gyan"], c: 0, e: "Bhav-Shrut is the internal understanding, the 'effect', which is more important than the 'cause' (Dravya-Shrut)." },
+                { q: "In the analogy, Action (Kriya) without Knowledge (Gyan) is...", o: ["Lame", "Blind", "Deaf", "Rich"], c: 1, e: "Kriya is 'blind' (it can act but doesn't know where to go), and Gyan is 'lame' (it knows the way but can't act)." },
+                { q: "In the analogy, Knowledge (Gyan) without Action (Kriya) is...", o: ["Lame", "Blind", "Mute", "Poor"], c: 0, e: "Gyan is 'lame' (it knows the way but can't act on it)." },
+                { q: "What is required for the path to Moksha?", o: ["Only Gyan", "Only Kriya", "Gyan and Kriya both", "None"], c: 2, e: "The path to Moksha is complete only when both knowledge (Gyan) and right action (Kriya) are combined." },
+                { q: "Which type of 'Agyan' (ignorance) is *most* harmful?", o: ["Not knowing something", "Perverse/opposite knowledge", "Forgetting", "Not reading"], c: 1, e: "Perverse knowledge (Mithya Gyan), like believing dharma to be adharma, is most harmful as it leads one down the wrong path." },
+                { q: "Which type of 'Agyan' is *not* a major obstacle to Moksha?", o: ["Not knowing (e.g., a fact)", "Perverse knowledge", "Disrespecting Gyan", "All are harmful"], c: 0, e: "Simple lack of information (like not knowing a worldly fact) doesn't stop Moksha if one is devoted to a Gnani." },
+                { q: "Why did Masatus Muni achieve Moksha despite limited knowledge?", o: ["He studied a lot", "He was devoted to his Gnani Guru", "He performed many rituals", "He was a king"], c: 1, e: "He couldn't even remember 'Ma Rush, Ma Tush' but attained Moksha because he was completely surrendered to his knowledgeable Guru." },
+                { q: "For a 'Samkiti' (one with right faith), even worldly knowledge is considered...", o: ["Gyan", "Agyan", "Useless", "Harmful"], c: 0, e: "Because a Samkiti uses all knowledge for the soul's benefit, it all becomes 'Gyan'." },
+                { q: "For a 'Mithyatvi' (one with wrong faith), even scriptural knowledge is...", o: ["Gyan", "Agyan", "Useful", "Moksha-karak"], c: 1, e: "Because a Mithyatvi misinterprets or misuses the knowledge, it remains 'Agyan' (perverse knowledge)." },
+                { q: "Knowing 'This is a 2000 rupee note' is what type of Gyan?", o: ["Vishay-Pratibhas", "Atma-Parinatimatt", "Tattva-Samvedan", "Keval Gyan"], c: 0, e: "This is 'Vishay-Pratibhas' or simple information/subject knowledge, which has no spiritual value." },
+                { q: "Knowing 'Taking this note will increase my attachment' is what type?", o: ["Vishay-Pratibhas", "Atma-Parinatimatt", "Tattva-Samvedan", "Agyan"], c: 1, e: "This is 'Atma-Parinatimatt' or soul-oriented knowledge, where one considers the spiritual (hita/ahita)." },
+                { q: "Knowing the note is harmful and *actually leaving it* is what type?", o: ["Vishay-Pratibhas", "Atma-Parinatimatt", "Tattva-Samvedan", "Agyan"], c: 2, e: "This is 'Tattva-Samvedan' knowledge, which is so profound it immediately translates into right conduct (Charitra)." },
+                { q: "A person who knows but doesn't act is compared to...", o: ["A donkey carrying sandalwood", "A hansa (swan) at Manasarovar", "A pig", "A blind man"], c: 0, e: "The donkey carries the weight of the sandalwood but doesn't experience its fragrance or coolness." },
+                { q: "A 'Gnani' (knowledgeable person) is compared to...", o: ["A donkey", "A Hansa (swan) eating pearls", "A pig", "A lame man"], c: 1, e: "The Gnani is compared to a swan at Manasarovar, who only picks pearls (true knowledge)." },
+                { q: "What is the *true* way to worship knowledge on Gyan Pancham?", o: ["Only puja of books", "Making an effort to gain true knowledge from a Gnani", "Decorating books", "Taking a holiday"], c: 1, e: "The text says true worship is not just rituals but making a resolution (sankalp) to learn from a Gnani." },
+                { q: "What is more important, the `Sutra` (words) or the `Artha` (meaning)?", o: ["Sutra", "Artha", "Both equal", "Neither"], c: 1, e: "The `Artha` (meaning) is primary. The `Sutras` (words/scriptures) were created by Ganadhars to preserve the `Artha` given by the Tirthankar." },
+                { q: "Who composes the `Sutras` (scriptures)?", o: ["Tirthankars", "Ganadhars", "Shravaks", "Devas"], c: 1, e: "Tirthankars provide the `Artha` (meaning), and the Ganadhars compose the `Sutras` (words) to capture that meaning." },
+                { q: "Leadership (Nishra) in a sangh belongs to whom?", o: ["The oldest by age", "The oldest by diksha", "The `Gnani` (most knowledgeable)", "The one who fasts most"], c: 2, e: "The text states that `Nishra` (leadership/guidance) truly belongs to the `Gitarth` or `Gnani`, even if they are younger." },
+                { q: "Which of the 12 types of 'Tapa' (austerity) is considered the best?", o: ["Fasting", "Swadhyay (Studying/gaining knowledge)", "Silence", "Travel"], c: 1, e: "`Swadhyay` (the effort to gain knowledge) is called the best among the 12 types of Tapa." },
+                { q: "Which Gyan allows seeing physical forms across distances (clairvoyance)?", o: ["Mati", "Shrut", "Avadhi", "Manahparyav"], c: 2, e: "Avadhi Gyan is the psychic power to see material things not visible to the senses." },
+                { q: "Which Gyan allows one to read the minds of others?", o: ["Mati", "Shrut", "Avadhi", "Manahparyav"], c: 3, e: "Manahparyav Gyan is the telepathic ability to know the thoughts of others." },
+                { q: "According to the PDFs, knowledge should be obtained from...", o: ["Books only", "A Gnani Guru", "The internet", "Meditation only"], c: 1, e: "The PDFs emphasize that true understanding (`Artha`) comes from a living `Gnani Guru`, not just from books." },
+                { q: "The text mentions an English word for true knowledge or 'Dahapan'. What is it?", o: ["Information", "Knowledge", "Wisdom", "Intelligence"], c: 2, e: "The text 'Gyan nu Mahatva' explicitly distinguishes Information, Knowledge, and Wisdom, stating that 'Gyan' should be understood as 'Wisdom'." },
+                { q: "The word `Sutra` (scripture) is related to the Sanskrit word for...", o: ["Flower", "Thread", "Meaning", "Soul"], c: 1, e: "The text explains `Sutras` are like a `doro` (thread) used to string the flowers of `Artha` (meaning) into a mala (garland)." }
+            ]
+        };
+
+        // Static UI text translations
+        const uiText = {
+            'gu': {
+                title: "જ્ઞાન પંચમ ક્વિઝ",
+                footer: "સંપર્ક: મનીષ વી. શાહ (વડોદરા) | WhatsApp: 94299 26447",
+                question: "પ્રશ્ન",
+                of: "/",
+                feedbackTitle: "સ્પષ્ટતા",
+                next: "આગળનો પ્રશ્ન",
+                resultsTitle: "ક્વિઝ પૂર્ણ!",
+                resultsScore: "તમારો સ્કોર:",
+                retry: "ફરીથી ક્વિઝ લો"
+            },
+            'hi': {
+                title: "ज्ञान पंचम क्विज़",
+                footer: "संपर्क: मनीष वी. शाह (वडोदरा) | WhatsApp: 94299 26447",
+                question: "प्रश्न",
+                of: "/",
+                feedbackTitle: "स्पष्टीकरण",
+                next: "अगला प्रश्न",
+                resultsTitle: "क्विज़ पूर्ण!",
+                resultsScore: "आपका स्कोर:",
+                retry: "फिर से क्विज़ करें"
+            },
+            'en': {
+                title: "Gyan Pancham Quiz",
+                footer: "Contact: Manish V. Shah (Vadodara) | WhatsApp: 94299 26447",
+                question: "Question",
+                of: "of",
+                feedbackTitle: "Explanation",
+                next: "Next Question",
+                resultsTitle: "Quiz Completed!",
+                resultsScore: "Your score:",
+                retry: "Retry Quiz"
+            }
+        };
+
+        // --- 2. STATE VARIABLES ---
+        let currentLang = 'gu';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questions = []; // This will hold the shuffled questions for the current language
+        let questionOrder = []; // To store the order of shuffled questions
+
+        // --- 3. DOM ELEMENTS ---
+        const quizTitle = document.getElementById('quiz-title');
+        const footerText = document.getElementById('footer-text');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        
+        const quizBody = document.getElementById('quiz-body');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsTitle = document.getElementById('results-title');
+        const resultsScore = document.getElementById('results-score');
+
+        const questionCounter = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextButton = document.getElementById('next-button');
+
+        // --- 4. CORE FUNCTIONS ---
+
+        /**
+         * Changes the language of the entire UI and restarts the quiz.
+         */
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update static UI text
+            quizTitle.textContent = uiText[lang].title;
+            footerText.textContent = uiText[lang].footer;
+            document.documentElement.lang = lang;
+
+            // Update language button active state
+            langButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            
+            // Restart the quiz with the new language
+            startQuiz();
+        }
+
+        /**
+         * Shuffles an array in place (Fisher-Yates shuffle)
+         */
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        /**
+         * Initializes or restarts the quiz.
+         */
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            // Get a shuffled copy of the questions for the current language
+            questions = [...quizData[currentLang]];
+            shuffleArray(questions);
+            
+            // Show quiz body, hide results
+            quizBody.style.display = 'block';
+            resultsContainer.style.display = 'none';
+            
+            // Load the first question
+            loadQuestion();
+        }
+
+        /**
+         * Loads the current question and its options.
+         */
+        function loadQuestion() {
+            // Get the current question object
+            const q = questions[currentQuestionIndex];
+            
+            // Reset UI
+            optionsContainer.innerHTML = ''; // Clear previous options
+            feedbackContainer.style.display = 'none'; // Hide feedback
+            nextButton.style.display = 'none'; // Hide next button
+            
+            // Set question text and counter
+            questionCounter.textContent = `${uiText[currentLang].question} ${currentQuestionIndex + 1} ${uiText[currentLang].of} ${questions.length}`;
+            questionText.textContent = q.q;
+            
+            // Create and append option buttons
+            q.o.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.classList.add('option');
+                button.textContent = optionText;
+                button.onclick = () => handleOptionClick(index, q.c);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        /**
+         * Handles the logic when a user clicks an option.
+         */
+        function handleOptionClick(selectedIndex, correctIndex) {
+            // Disable all option buttons
+            const options = optionsContainer.querySelectorAll('.option');
+            options.forEach(btn => btn.disabled = true);
+            
+            // Show feedback
+            feedbackTitle.textContent = uiText[currentLang].feedbackTitle;
+            feedbackText.textContent = questions[currentQuestionIndex].e;
+            feedbackContainer.style.display = 'block';
+            
+            // Apply correct/wrong styles
+            if (selectedIndex === correctIndex) {
+                options[selectedIndex].classList.add('correct');
+                score++;
+            } else {
+                options[selectedIndex].classList.add('wrong');
+                options[correctIndex].classList.add('correct'); // Also show the correct one
+            }
+            
+            // Show the "Next" button
+            nextButton.textContent = uiText[currentLang].next;
+            nextButton.style.display = 'block';
+        }
+
+        /**
+         * Handles the click on the "Next" button.
+         */
+        function handleNextButton() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * Displays the final results screen.
+         */
+        function showResults() {
+            // Hide quiz body, show results
+            quizBody.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            // Display final score
+            resultsTitle.textContent = uiText[currentLang].resultsTitle;
+            resultsScore.textContent = `${uiText[currentLang].resultsScore} ${score} / ${questions.length}`;
+            
+            // Change "Next" button to "Retry"
+            nextButton.textContent = uiText[currentLang].retry;
+            nextButton.onclick = startQuiz; // Re-purpose the button
+            
+            // Move the button into the results container
+            resultsContainer.appendChild(nextButton);
+        }
+
+        // --- 5. INITIALIZATION ---
+        
+        // Start the quiz when the page loads
+        document.addEventListener('DOMContentLoaded', startQuiz);
+
+    </script>
+</body>
+</html>

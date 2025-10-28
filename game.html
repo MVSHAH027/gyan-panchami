@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>જ્ઞાન પથ - Path of Wisdom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styles */
+        :root {
+            --font-primary: 'Inter', sans-serif;
+            --font-gu: 'Noto Sans Gujarati', sans-serif;
+            --font-hi: 'Noto Sans Devanagari', sans-serif;
+            
+            --color-bg: #f0f7ff; /* Light sky blue */
+            --color-primary: #005a9c; /* Deep blue */
+            --color-secondary: #ffc107; /* Bright yellow */
+            --color-light: #ffffff;
+            --color-dark: #333333;
+            --color-danger: #e74c3c;
+            --color-success: #2ecc71;
+            --color-canvas-bg: #e3f2fd; /* Lighter blue for canvas */
+        }
+
+        body {
+            font-family: var(--font-primary);
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Language-specific font overrides */
+        body[lang="gu"] {
+            font-family: var(--font-gu);
+        }
+        body[lang="hi"] {
+            font-family: var(--font-hi);
+        }
+
+        /* Game Wrapper */
+        .game-wrapper {
+            width: 100%;
+            max-width: 450px; /* Optimized for mobile */
+            margin: 1rem auto;
+            background-color: var(--color-light);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #eee;
+        }
+        .lang-btn {
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.6rem 1rem;
+            margin: 0 0.3rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #e0e0e0;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+        .lang-btn:hover {
+            background-color: #d0d0d0;
+        }
+        .lang-btn.active {
+            background-color: var(--color-primary);
+            color: var(--color-light);
+            box-shadow: 0 4px 10px rgba(0, 90, 156, 0.3);
+        }
+
+        /* Game Header */
+        .game-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--color-primary), #007bff);
+            color: var(--color-light);
+            text-align: center;
+            border-bottom: 4px solid var(--color-secondary);
+        }
+        .game-title {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background-color: #fdfdfd;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .stat-item {
+            display: flex;
+            align-items: center;
+        }
+        .stat-item span {
+            margin-left: 0.5rem;
+        }
+
+        /* Game Canvas */
+        #game-canvas {
+            width: 100%;
+            height: 500px; /* Fixed height for consistent gameplay */
+            background-color: var(--color-canvas-bg);
+            display: block;
+            cursor: none; /* Hide cursor, controlled by touch/mouse */
+        }
+
+        /* Instructions */
+        .instructions {
+            padding: 1rem;
+            text-align: center;
+            background-color: #f9f9f9;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            border-top: 1px solid #eee;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 1rem;
+            text-align: center;
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Game Over Screen */
+        #game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            color: var(--color-light);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 100;
+        }
+        #game-over-screen h2 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: var(--color-danger);
+        }
+        #game-over-screen p {
+            font-size: 1.25rem;
+            margin: 1rem 0;
+        }
+        #restart-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--color-secondary);
+            color: var(--color-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Instructions Modal */
+        #instructions-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: var(--color-dark);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: left;
+            z-index: 101;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        #instructions-modal-content {
+            background-color: var(--color-light);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        #instructions-modal-content h2 {
+            font-size: 1.75rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+            text-align: center;
+        }
+        #instructions-modal-content p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        #instructions-modal-content strong {
+            color: var(--color-primary);
+        }
+        #start-game-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--color-success);
+            color: var(--color-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        #start-game-btn:hover {
+            background-color: #27ae60;
+            transform: scale(1.02);
+        }
+
+    </style>
+</head>
+<body lang="gu">
+
+    <div class="game-wrapper">
+
+        <!-- Language Controls -->
+        <div class="language-selector">
+            <button class="lang-btn active" data-lang="gu">ગુજરાતી</button>
+            <button class="lang-btn" data-lang="hi">हिन्दी</button>
+            <button class="lang-btn" data-lang="en">English</button>
+        </div>
+
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1 class="game-title" data-lang-key="title">જ્ઞાન પથ</h1>
+        </header>
+
+        <!-- Game Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span data-lang-key="score">સ્કોર</span>: <span id="score">0</span>
+            </div>
+            <div class="stat-item">
+                <span data-lang-key="lives">જીવન</span>: <span id="lives">❤️❤️❤️</span>
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <div id="game-container" style="position: relative;">
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen">
+                <h2 data-lang-key="gameOver">ગેમ ઓવર</h2>
+                <p><span data-lang-key="finalScore">તમારો સ્કોર</span>: <span id="final-score">0</span></p>
+                <button id="restart-btn" data-lang-key="restart">ફરી શરૂ કરો</button>
+            </div>
+
+            <!-- Instructions Modal -->
+            <div id="instructions-modal-overlay">
+                <div id="instructions-modal-content">
+                    <h2 data-lang-key="howToPlay">કેવી રીતે રમવું</h2>
+                    
+                    <p><strong><span data-lang-key="playerTitle">ખેલાડી (🦢)</span>:</strong> <span data-lang-key="playerDesc">તમે 'હંસ' (હંસ) છો, જેને PDF 1 'જ્ઞાની' (જ્ઞાની) અથવા જ્ઞાની સાધક તરીકે વર્ણવે છે.</span></p>
+                    
+                    <p><strong><span data-lang-key="goodTitle">સારી વસ્તુઓ (⚪, 🧘, 📖)</span>:</strong> <span data-lang-key="goodDesc">તમે મોતી (મોતી) એકત્રિત કરો છો, જે શુદ્ધ, આવશ્યક જ્ઞાન (ભાવ શ્રુત) નું પ્રતિનિધિત્વ કરે છે, અને ગુરુ (ગુરુ), જે સાચા જ્ઞાનનો સ્ત્રોત છે. પુસ્તકો (દ્રવ્ય શ્રુત) ઓછા પોઈન્ટ આપે છે, જે PDF ની થીમ સાથે સુસંગત છે કે ગુરુ અને આવશ્યક અર્થ વધુ મહત્વપૂર્ણ છે.</span></p>
+                    
+                    <p><strong><span data-lang-key="badTitle">ખરાબ વસ્તુઓ (🐖, 🍬, 💰)</span>:</strong> <span data-lang-key="badDesc">તમારે 'ભૂંડ' (ભૂંડ) થી બચવું જોઈએ, જેને PDF 1 અજ્ઞાન (અજ્ઞાન) ના રૂપક તરીકે વાપરે છે. તમે મીઠાઈઓ અને પૈસા જેવા સાંસારિક વિક્ષેપોને પણ ટાળો, જે આસક્તિ (રાગ) અને મિથ્યા જ્ઞાન (સાંસારિક જ્ઞાન) નું પ્રતિનિધિત્વ કરે છે જેની સામે PDF ચેતવણી આપે છે.</span></p>
+                    
+                    <p data-lang-key="controlsDesc">આ રમત ટચ (મોબાઇલ પર) અથવા માઉસ (ડેસ્કટોપ પર) દ્વારા નિયંત્રિત થાય છે.</p>
+                    
+                    <button id="start-game-btn" data-lang-key="start">રમત શરૂ કરો</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <p data-lang-key="instructions">તમારા સાધક (🦢) ને ખસેડવા માટે ટચ કરો. સાચું જ્ઞાન (⚪🧘) ભેગું કરો અને અજ્ઞાન (🐖🍬) થી બચો.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" data-lang-key="contact">
+            Manish V. Shah: WhatsApp: 94299 26447: (Vadodara)
+        </footer>
+
+    </div>
+
+    <script>
+        // --- 1. LANGUAGE & TRANSLATIONS ---
+        const translations = {
+            gu: {
+                title: "જ્ઞાન પથ",
+                score: "સ્કોર",
+                lives: "જીવન",
+                instructions: "તમારા સાધક (🦢) ને ખસેડવા માટે ટચ કરો. સાચું જ્ઞાન (⚪🧘) ભેગું કરો અને અજ્ઞાન (🐖🍬) થી બચો.",
+                gameOver: "ગેમ ઓવર",
+                finalScore: "તમારો સ્કોર",
+                restart: "ફરી શરૂ કરો",
+                contact: "Manish V. Shah: WhatsApp: 94299 26447: (Vadodara)",
+                howToPlay: "કેવી રીતે રમવું",
+                playerTitle: "ખેલાડી (🦢)",
+                playerDesc: "તમે 'હંસ' (હંસ) છો, જેને PDF 1 'જ્ઞાની' (જ્ઞાની) અથવા જ્ઞાની સાધક તરીકે વર્ણવે છે.",
+                goodTitle: "સારી વસ્તુઓ (⚪, 🧘, 📖)",
+                goodDesc: "તમે મોતી (મોતી) એકત્રિત કરો છો, જે શુદ્ધ, આવશ્યક જ્ઞાન (ભાવ શ્રુત) નું પ્રતિનિધિત્વ કરે છે, અને ગુરુ (ગુરુ), જે સાચા જ્ઞાનનો સ્ત્રોત છે. પુસ્તકો (દ્રવ્ય શ્રુત) ઓછા પોઈન્ટ આપે છે, જે PDF ની થીમ સાથે સુસંગત છે કે ગુરુ અને આવશ્યક અર્થ વધુ મહત્વપૂર્ણ છે.",
+                badTitle: "ખરાબ વસ્તુઓ (🐖, 🍬, 💰)",
+                badDesc: "તમારે 'ભૂંડ' (ભૂંડ) થી બચવું જોઈએ, જેને PDF 1 અજ્ઞાન (અજ્ઞાન) ના રૂપક તરીકે વાપરે છે. તમે મીઠાઈઓ અને પૈસા જેવા સાંસારિક વિક્ષેપોને પણ ટાળો, જે આસક્તિ (રાગ) અને મિથ્યા જ્ઞાન (સાંસારિક જ્ઞાન) નું પ્રતિનિધિત્વ કરે છે જેની સામે PDF ચેતવણી આપે છે.",
+                controlsDesc: "આ રમત ટચ (મોબાઇલ પર) અથવા માઉસ (ડેસ્કટોપ પર) દ્વારા નિયંત્રિત થાય છે.",
+                start: "રમત શરૂ કરો"
+            },
+            hi: {
+                title: "ज्ञान पथ",
+                score: "स्कोर",
+                lives: "जीवन",
+                instructions: "अपने साधક (🦢) को स्थानांतरित करने के लिए स्पर्श करें। सच्चा ज्ञान (⚪🧘) इकट्ठा करें और अज्ञान (🐖🍬) से बचें।",
+                gameOver: "खेल खत्म",
+                finalScore: "आपका स्कोर",
+                restart: "पुनः आरंभ करें",
+                contact: "Manish V. Shah: WhatsApp: 94299 26447: (Vadodara)",
+                howToPlay: "कैसे खेलें",
+                playerTitle: "खिलाड़ी (🦢)",
+                playerDesc: "आप 'हंस' (हंस) हैं, जिसे PDF 1 'ज्ञानी' (ज्ञानी) या बुद्धिमान साधक के रूप में वर्णित करता है।",
+                goodTitle: "अच्छी वस्तुएं (⚪, 🧘, 📖)",
+                goodDesc: "आप मोती (मोती) इकट्ठा करते हैं, जो शुद्ध, आवश्यक ज्ञान (भाव श्रुत) का प्रतिनिधित्व करते हैं, और गुरु (गुरु), जो सच्चे ज्ञान के स्रोत हैं। पुस्तकें (द्रव्य श्रुत) कम अंक देती हैं, जो PDF की थीम के अनुरूप है कि गुरु और आवश्यक अर्थ अधिक महत्वपूर्ण हैं।",
+                badTitle: "बुरी वस्तुएं (🐖, 🍬, 💰)",
+                badDesc: "आपको 'सूअर' (सूअर) से बचना चाहिए, जिसे PDF 1 अज्ञान (अज्ञान) के रूपक के रूप में उपयोग करता है। आप मिठाई और पैसे जैसे सांसारिक विकर्षणों से भी बचते हैं, जो आसक्ति (राग) और मिथ्या ज्ञान (सांसारिक ज्ञान) का प्रतिनिधित्व करते हैं जिनके खिलाफ PDF चेतावनी देते हैं।",
+                controlsDesc: "खेल को छूकर (मोबाइल पर) या माउस घुमाकर (डेस्कटॉप पर) नियंत्रित किया जाता है।",
+                start: "खेल शुरू करें"
+            },
+            en: {
+                title: "Path of Wisdom",
+                score: "Score",
+                lives: "Lives",
+                instructions: "Touch to move your seeker (🦢). Collect true knowledge (⚪🧘) and avoid ignorance (🐖🍬).",
+                gameOver: "Game Over",
+                finalScore: "Final Score",
+                restart: "Restart",
+                contact: "Manish V. Shah: WhatsApp: 94299 26447: (Vadodara)",
+                howToPlay: "How to Play",
+                playerTitle: "Player (🦢)",
+                playerDesc: "You are the 'Swan' (હંસ), which PDF 1 describes as the 'Jnaani' (જ્ઞાની) or wise seeker.",
+                goodTitle: "Good Items (⚪, 🧘, 📖)",
+                goodDesc: "You collect Pearls (મોતી), which represent pure, essential knowledge (Bhav Shrut), and Gurus (ગુરુ), who are the source of true wisdom. Books (Dravya Shrut) give fewer points, aligning with the PDF's theme that the Guru and essential meaning are more important.",
+                badTitle: "Bad Items (🐖, 🍬, 💰)",
+                badDesc: "You must avoid the 'Pig' (ભૂંડ), which PDF 1 uses as a metaphor for ignorance (Agyan). You also avoid worldly distractions like sweets and money, which represent attachment (Raag) and Mithya Jnan (worldly knowledge) that the PDFs warn against.",
+                controlsDesc: "The game is controlled by touching (on mobile) or moving the mouse (on desktop).",
+                start: "Start Game"
+            }
+        };
+
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const translatableElements = document.querySelectorAll('[data-lang-key]');
+
+        function changeLanguage(lang) {
+            if (!translations[lang]) return;
+            
+            // Set body lang attribute for font-family
+            document.body.lang = lang;
+
+            // Update button active state
+            langButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // Update all text elements
+            translatableElements.forEach(el => {
+                const key = el.dataset.langKey;
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                changeLanguage(btn.dataset.lang);
+            });
+        });
+
+        // --- 2. GAME SETUP ---
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const scoreEl = document.getElementById('score');
+        const livesEl = document.getElementById('lives');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const finalScoreEl = document.getElementById('final-score');
+        const restartBtn = document.getElementById('restart-btn');
+        const instructionsModal = document.getElementById('instructions-modal-overlay');
+        const startGameBtn = document.getElementById('start-game-btn');
+
+        let canvasWidth = canvas.clientWidth;
+        canvas.width = canvasWidth;
+        canvas.height = 500;
+
+        // Game State
+        let score;
+        let lives;
+        let gameRunning;
+        let player;
+        let entities;
+        let gameSpeed;
+        let spawnInterval;
+        let gameLoopId;
+        let isFirstLoad = true;
+
+        // Player (Swan - જ્ઞાની હંસ)
+        const playerSize = 30;
+        const playerEmoji = '🦢';
+
+        // Entities definitions (based on PDFs)
+        const entityTypes = {
+            // Good (જ્ઞાન)
+            pearl: { emoji: '⚪', points: 10, speed: 0.5, name: 'Bhav Shrut' }, // મોતી (ભાવ શ્રુત)
+            guru: { emoji: '🧘', points: 25, speed: 0.5, name: 'Guru' }, // ગુરુ (જ્ઞાની)
+            book: { emoji: '📖', points: 5, speed: 0.5, name: 'Dravya Shrut' }, // શાસ્ત્ર (દ્રવ્ય શ્રુત)
+            // Bad (અજ્ઞાન)
+            pig: { emoji: '🐖', points: -1, speed: 0.7, name: 'Agyan' }, // ભૂંડ (અજ્ઞાની)
+            distraction: { emoji: '🍬', points: -5, speed: 0.6, name: 'Raag' }, // મિઠાઈ (રાગ)
+            money: { emoji: '💰', points: -5, speed: 0.6, name: 'Mithya' } // પૈસા (મિથ્યા)
+        };
+
+
+        // --- 3. GAME LOGIC ---
+
+        function startGameLoops() {
+            // Clear any existing intervals/loops
+            if (spawnInterval) clearInterval(spawnInterval);
+            if (gameLoopId) cancelAnimationFrame(gameLoopId);
+
+            // Start new game loops
+            spawnInterval = setInterval(spawnEntity, 1200); // Spawn new entity
+            gameLoop();
+        }
+
+        function initGame() {
+            score = 0;
+            lives = 3;
+            entities = [];
+            
+            player = {
+                x: canvasWidth / 2,
+                y: canvas.height - 60,
+                size: playerSize
+            };
+
+            gameOverScreen.style.display = 'none';
+            updateUI();
+
+            if (isFirstLoad) {
+                gameRunning = false; // Pause game
+                instructionsModal.style.display = 'flex';
+                isFirstLoad = false;
+                // Game loops will be started by the modal's close button
+            } else {
+                gameRunning = true;
+                gameSpeed = 2;
+                startGameLoops();
+            }
+        }
+
+        function updateUI() {
+            scoreEl.textContent = score;
+            livesEl.textContent = '❤️'.repeat(Math.max(0, lives));
+        }
+
+        function drawPlayer() {
+            ctx.font = `${player.size}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(playerEmoji, player.x, player.y);
+        }
+
+        function spawnEntity() {
+            if (!gameRunning) return;
+
+            const types = Object.keys(entityTypes);
+            const typeKey = types[Math.floor(Math.random() * types.length)];
+            const type = entityTypes[typeKey];
+
+            entities.push({
+                x: Math.random() * (canvasWidth - 30) + 15, // Random X, padding
+                y: -20, // Start above screen
+                size: 25,
+                emoji: type.emoji,
+                speed: gameSpeed + type.speed,
+                points: type.points
+            });
+        }
+
+        function drawEntities() {
+            ctx.font = '25px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            for (let i = entities.length - 1; i >= 0; i--) {
+                const entity = entities[i];
+                entity.y += entity.speed;
+                
+                ctx.fillText(entity.emoji, entity.x, entity.y);
+
+                // Check for collision with player
+                if (isColliding(player, entity)) {
+                    handleCollision(entity);
+                    entities.splice(i, 1); // Remove entity
+                    continue;
+                }
+
+                // Remove if off-screen
+                if (entity.y > canvas.height + 30) {
+                    entities.splice(i, 1);
+                }
+            }
+        }
+
+        function isColliding(p, e) {
+            const dx = p.x - e.x;
+            const dy = p.y - e.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            return distance < (p.size / 2) + (e.size / 2);
+        }
+
+        function handleCollision(entity) {
+            if (entity.points > 0) {
+                // Good item
+                score += entity.points;
+                // Increase speed slightly
+                gameSpeed += 0.05;
+            } else if (entity.points === -1) {
+                // Lose a life
+                lives--;
+                if (lives <= 0) {
+                    endGame();
+                }
+            } else {
+                // Lose points
+                score = Math.max(0, score + entity.points); // Don't go below 0
+            }
+            updateUI();
+        }
+
+        function endGame() {
+            gameRunning = false;
+            clearInterval(spawnInterval);
+            cancelAnimationFrame(gameLoopId);
+
+            finalScoreEl.textContent = score;
+            gameOverScreen.style.display = 'flex';
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvasWidth, canvas.height);
+
+            // Draw
+            drawPlayer();
+            drawEntities();
+
+            // Request next frame
+            gameLoopId = requestAnimationFrame(gameLoop);
+        }
+
+        // --- 4. CONTROLS ---
+
+        function movePlayer(clientX) {
+            if (!gameRunning) return;
+            const rect = canvas.getBoundingClientRect();
+            let newX = clientX - rect.left;
+
+            // Keep player within bounds
+            if (newX < player.size / 2) newX = player.size / 2;
+            if (newX > canvasWidth - player.size / 2) newX = canvasWidth - player.size / 2;
+            
+            player.x = newX;
+        }
+
+        // Mouse controls
+        canvas.addEventListener('mousemove', (e) => {
+            movePlayer(e.clientX);
+        });
+
+        // Touch controls
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault(); // Prevent screen scrolling
+            if (e.touches.length > 0) {
+                movePlayer(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        // Restart button
+        restartBtn.addEventListener('click', initGame);
+
+        // Start game button (from instructions)
+        startGameBtn.addEventListener('click', () => {
+            instructionsModal.style.display = 'none';
+            gameRunning = true;
+            gameSpeed = 2;
+            startGameLoops();
+        });
+
+        // --- 5. INITIALIZATION ---
+
+        // Handle window resizing
+        window.addEventListener('resize', () => {
+            canvasWidth = canvas.clientWidth;
+            canvas.width = canvasWidth;
+            // Re-center player if resized
+            if (player.x > canvasWidth - player.size / 2) {
+                player.x = canvasWidth - player.size / 2;
+            }
+        });
+
+        // Set default language and start
+        changeLanguage('gu');
+        initGame();
+
+    </script>
+</body>
+</html>
+

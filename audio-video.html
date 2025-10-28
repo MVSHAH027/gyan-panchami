@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All About Knowledge</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Simple style for the active button */
+        .btn-lang.active {
+            background-color: #3730a3; /* indigo-800 */
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        /* Ensure smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-relaxed">
+
+    <!-- Header: Title and Language Buttons -->
+    <header class="bg-white shadow-md sticky top-0 z-10 w-full">
+        <div class="max-w-3xl mx-auto p-4 flex flex-col sm:flex-row justify-between items-center">
+            <!-- Title, which will also change with language -->
+            <div id="title-container">
+                <h1 class="text-2xl font-bold text-indigo-700 lang-content" id="title-gu">જ્ઞાન વિશે બધું</h1>
+                <h1 class="text-2xl font-bold text-indigo-700 lang-content" id="title-hi" style="display:none;">ज्ञान के बारे में सब कुछ</h1>
+                <h1 class="text-2xl font-bold text-indigo-700 lang-content" id="title-en" style="display:none;">All About Knowledge</h1>
+            </div>
+            
+            <!-- Language Buttons -->
+            <nav class="flex space-x-2 mt-4 sm:mt-0" id="lang-buttons">
+                <button onclick="switchLanguage('gu')" class="btn-lang active px-4 py-2 rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition duration-200">ગુજરાતી</button>
+                <button onclick="switchLanguage('hi')" class="btn-lang px-4 py-2 rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition duration-200">हिन्दी</button>
+                <button onclick="switchLanguage('en')" class="btn-lang px-4 py-2 rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition duration-200">English</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-3xl mx-auto p-4 sm:p-6 space-y-8">
+
+        <!-- Gujarati Content Block -->
+        <div id="lang-gu" class="lang-content space-y-8">
+            
+            <!-- Video Section -->
+            <section class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">જ્ઞાનને જુઓ (વિડિઓ)</h2>
+                <div class="space-y-4">
+                    
+                    <!-- Video 1 -->
+                    <a href="https://youtu.be/mbZRaa-i-7w" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">જ્ઞાન એટલે શું? પુસ્તક, ગુરુ, કે સ્કૂલના માર્ક્સ?</h3>
+                                <p class="text-sm text-gray-600 mt-1">આ વિડિઓ જ્ઞાનના સાચા અર્થની શોધ કરે છે. શું જ્ઞાન પુસ્તકોમાં છે, ગુરુ પાસે છે, કે પછી સ્કૂલના માર્ક્સમાં? જ્ઞાનના ૩ અસલી પ્રકારોને સમજો.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video 2 -->
+                    <a href="https://youtu.be/h9dcZomZVwE" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">જ્ઞાનનો સાચો અર્થ (હિન્દી)</h3>
+                                <p class="text-sm text-gray-600 mt-1">આ વિડિઓ જ્ઞાનના સાચા અર્થ પર ચિંતન કરે છે, અને પુસ્તકો, ગુરુ અને માર્ક્સની ભૂમિકા તપાસે છે.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video 3 -->
+                    <a href="https://youtu.be/gm5SZUgm-ms" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">જ્ઞાન પંચમીનું સત્ય (અંગ્રેજી)</h3>
+                                <p class="text-sm text-gray-600 mt-1">જ્ઞાન પંચમીનું સાચું સત્ય શું છે? આ વિડિઓ જ્ઞાનના ૩ મહત્વના સ્તરોની વિગતવાર ચર્ચા કરે છે.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Audio Section -->
+            <section class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">જ્ઞાનને સાંભળો (ઑડિઓ)</h2>
+                <div class="space-y-4">
+
+                    <!-- Audio 1 -->
+                    <a href="https://youtu.be/xQx3Nag01Tg" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ઑડિઓ : જ્ઞાન પાંગળું, ક્રિયા આંધળી</h3>
+                                <p class="text-sm text-gray-600 mt-1">આ ઓડિયો સમજાવે છે કે મોક્ષ માટે જ્ઞાન અને ક્રિયા બંને કેમ જરૂરી છે. શું પુસ્તકની પૂજા કરવી કે જ્ઞાનીની ભક્તિ?</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Audio 2 -->
+                    <a href="https://youtu.be/AMwnaJLhOLY" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ઑડિઓ: જ્ઞાન લંગડું છે, કર્મ આંધળું છે (હિન્દી)</h3>
+                                <p class="text-sm text-gray-600 mt-1">એક ઊંડાણપૂર્વકનો ઓડિયો જે જ્ઞાન અને કર્મના સંબંધને સમજાવે છે અને મોક્ષ માર્ગમાં બંનેની જરૂરિયાત પર ભાર મૂકે છે.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Audio 3 -->
+                    <a href="https://youtu.be/_lp9mFEm69Q" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">જ્ઞાનના સ્વરૂપ પર ચિંતન (અંગ્રેજી)</h3>
+                                <p class="text-sm text-gray-600 mt-1">જ્ઞાનના સાચા સ્વરૂપ પર એક ચિંતનાત્મક ઓડિયો, જે જ્ઞાની (જાણનાર) અને પુસ્તક (જ્ઞાનનું સાધન) વચ્ચેનો ભેદ સ્પષ્ટ કરે છે.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+        </div>
+        
+        <!-- Hindi Content Block -->
+        <div id="lang-hi" class="lang-content space-y-8" style="display:none;">
+
+            <!-- Video Section -->
+            <section class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">ज्ञान को देखें (वीडियो)</h2>
+                <div class="space-y-4">
+                    
+                    <!-- Video 1 -->
+                    <a href="https://youtu.be/mbZRaa-i-7w" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ज्ञान क्या है? पुस्तक, गुरु, या स्कूल के मार्क्स? (गुजराती)</h3>
+                                <p class="text-sm text-gray-600 mt-1">यह वीडियो ज्ञान के वास्तविक अर्थ की खोज करता है। क्या ज्ञान पुस्तकों में है, गुरु के पास है, या स्कूल के अंकों में? ज्ञान के ३ असली प्रकारों को समझें।</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video 2 -->
+                    <a href="https://youtu.be/h9dcZomZVwE" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ज्ञान का सच्चा अर्थ</h3>
+                                <p class="text-sm text-gray-600 mt-1">यह वीडियो ज्ञान के सच्चे अर्थ पर चिंतन करता है, और पुस्तकों, गुरु और अंकों की भूमिका की जाँच करता है।</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video 3 -->
+                    <a href="https://youtu.be/gm5SZUgm-ms" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ज्ञान पंचमी का सत्य (अंग्रेजी)</h3>
+                                <p class="text-sm text-gray-600 mt-1">ज्ञान पंचमी का सच्चा सत्य क्या है? यह वीडियो ज्ञान के ३ महत्वपूर्ण स्तरों पर विस्तार से चर्चा करता है।</p>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Audio Section -->
+            <section class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">ज्ञान को सुनें (ऑडियो)</h2>
+                <div class="space-y-4">
+
+                    <!-- Audio 1 -->
+                    <a href="https://youtu.be/xQx3Nag01Tg" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ऑडियो: ज्ञान लंगड़ा है, कर्म अंधा है (गुजराती)</h3>
+                                <p class="text-sm text-gray-600 mt-1">यह ऑडियो समझाता है कि मोक्ष के लिए ज्ञान और कर्म दोनों क्यों ज़रूरी हैं। क्या पुस्तक की पूजा करें या ज्ञानी की भक्ति?</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Audio 2 -->
+                    <a href="https://youtu.be/AMwnaJLhOLY" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ऑडियो: ज्ञान लंगड़ा है, कर्म अंधा है</h3>
+                                <p class="text-sm text-gray-600 mt-1">एक गहन ऑडियो जो ज्ञान और कर्म के संबंध को समझाता है और मोक्ष मार्ग में दोनों की आवश्यकता पर बल देता है।</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Audio 3 -->
+                    <a href="https://youtu.be/_lp9mFEm69Q" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ज्ञान के स्वरूप पर चिंतन (अंग्रेजी)</h3>
+                                <p class="text-sm text-gray-600 mt-1">ज्ञान के वास्तविक स्वरूप पर एक चिंतनात्मक ऑडियो, जो ज्ञानी (जानने वाला) और पुस्तक (ज्ञान का साधन) के बीच के अंतर को स्पष्ट करता है।</p>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- English Content Block -->
+        <div id="lang-en" class="lang-content space-y-8" style="display:none;">
+            
+            <!-- Video Section -->
+            <section class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">See Knowledge (Video)</h2>
+                <div class="space-y-4">
+                    
+                    <!-- Video 1 -->
+                    <a href="https://youtu.be/mbZRaa-i-7w" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">What is Knowledge? Book, Guru, or School Marks? (Gujarati)</h3>
+                                <p class="text-sm text-gray-600 mt-1">This video explores the true meaning of knowledge. Is it in books, with a guru, or in school marks? Understand the 3 real types of knowledge.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video 2 -->
+                    <a href="https://youtu.be/h9dcZomZVwE" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">The True Meaning of Knowledge (Hindi)</h3>
+                                <p class="text-sm text-gray-600 mt-1">This video reflects on the true meaning of knowledge, examining the roles of books, gurus, and marks.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video 3 -->
+                    <a href="https://youtu.be/gm5SZUgm-ms" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-indigo-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">The Truth of Gyan Panchami: 3 Types of Knowledge</h3>
+                                <p class="text-sm text-gray-600 mt-1">What is the real truth of Gyan Panchami? This video discusses the 3 important levels of knowledge in detail.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Audio Section -->
+            <section class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">Listen to Knowledge (Audio)</h2>
+                <div class="space-y-4">
+
+                    <!-- Audio 1 -->
+                    <a href="https://youtu.be/xQx3Nag01Tg" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Audio: Knowledge is Lame, Action is Blind (Gujarati)</h3>
+                                <p class="text-sm text-gray-600 mt-1">This audio explains why both knowledge and action are necessary for liberation. Should one worship the book or the knower?</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Audio 2 -->
+                    <a href="https://youtu.be/AMwnaJLhOLY" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Audio: Knowledge is Lame, Action is Blind (Hindi)</h3>
+                                <p class="text-sm text-gray-600 mt-1">A deep audio explaining the relationship between knowledge and action, emphasizing the need for both on the path to liberation.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Audio 3 -->
+                    <a href="https://youtu.be/_lp9mFEm69Q" target="_blank" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition duration-200 shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 8.707a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.586V7a1 1 0 10-2 0v2.586l-.293-.293z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Contemplation on the Nature of Knowledge (English)</h3>
+                                <p class="text-sm text-gray-600 mt-1">A contemplative audio on the true nature of knowledge, clarifying the distinction between the knower and the book (the tool of knowledge).</p>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center p-6 text-gray-600 mt-8 bg-gray-200">
+        <p class="text-sm">Manish V. Shah</p>
+        <p class="text-sm">WhatsApp: 94299 26447</p>
+        <p class="text-sm">(Vadodara)</p>
+    </footer>
+
+    <!-- Inbuilt JavaScript -->
+    <script>
+        function switchLanguage(lang) {
+            // 1. Hide all content blocks
+            var allContent = document.querySelectorAll('.lang-content');
+            allContent.forEach(function(el) {
+                el.style.display = 'none';
+            });
+
+            // 2. Show the selected language block
+            document.getElementById('lang-' + lang).style.display = 'block';
+            
+            // 3. Show the correct title
+            document.getElementById('title-' + lang).style.display = 'block';
+
+            // 4. Update active button state
+            var allButtons = document.querySelectorAll('.btn-lang');
+            allButtons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            
+            // Find the button that was clicked and add 'active' class
+            // This is a bit more robust than just finding by language
+            var buttonsContainer = document.getElementById('lang-buttons');
+            var clickedButton = buttonsContainer.querySelector('button[onclick="switchLanguage(\'' + lang + '\')]');
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+        }
+
+        // Ensure the default language (Gujarati) is visible on load.
+        // The HTML already sets 'display:block' for 'lang-gu' and 'title-gu',
+        // and 'active' for the Gujarati button, so no extra JS is needed on load.
+    </script>
+
+</body>
+</html>

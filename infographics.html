@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>જ્ઞાન પંચમી | Jnan Panchami</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Use the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Style for the active language button */
+        .lang-btn.active {
+            background-color: #4f46e5; /* indigo-600 */
+            color: white;
+            font-weight: 600;
+        }
+        /* Simple transition for cards */
+        .infographic-card {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Add a subtle pulse animation for icons */
+        @keyframes pulse-light {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .icon-pulse {
+            animation: pulse-light 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Language Switcher Navigation -->
+    <!-- This bar sticks to the top of the screen -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 shadow-md backdrop-blur-sm">
+        <div class="max-w-lg mx-auto px-4 py-3">
+            <div class="flex justify-center space-x-2">
+                <button data-lang="gu" class="lang-btn w-full px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors duration-200">
+                    ગુજરાતી
+                </button>
+                <button data-lang="hi" class="lang-btn w-full px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors duration-200">
+                    हिंदी
+                </button>
+                <button data-lang="en" class="lang-btn w-full px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors duration-200">
+                    English
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <!-- pt-20 provides padding to offset the fixed navigation bar -->
+    <main class="flex flex-col items-center w-full max-w-lg mx-auto pt-20 pb-4">
+
+        <!-- Card 1: Title -->
+        <section class="infographic-card w-[92%] bg-gradient-to-br from-indigo-600 to-purple-700 text-white p-6 rounded-2xl shadow-xl m-3">
+            <h1 class="text-3xl font-bold text-center mb-2" data-lang="title"></h1>
+            <p class="text-center text-indigo-100" data-lang="subtitle"></p>
+        </section>
+
+        <!-- Card 2: Knowledge vs. Action (The Lame & Blind Analogy) -->
+        <section class="infographic-card w-[92%] bg-white p-6 rounded-2xl shadow-lg m-3">
+            <h2 class="text-2xl font-bold text-center text-teal-700 mb-4" data-lang="sec1_title"></h2>
+            <div class="flex justify-around items-center my-4">
+                <!-- Knowledge (Lame) -->
+                <div class="text-center w-1/2 px-2">
+                    <div class="icon-pulse bg-teal-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-3 border-4 border-teal-200">
+                        <!-- Eye Icon -->
+                        <svg class="w-10 h-10 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-teal-800" data-lang="sec1_jnan"></h3>
+                    <p class="text-sm text-gray-600" data-lang="sec1_jnan_desc"></p>
+                </div>
+                <!-- Action (Blind) -->
+                <div class="text-center w-1/2 px-2">
+                    <div class="icon-pulse bg-red-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-3 border-4 border-red-200">
+                        <!-- Blind Icon (Eye-slash) -->
+                        <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064-7 9.542-7 .847 0 1.67.11 2.458.312M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-red-800" data-lang="sec1_kriya"></h3>
+                    <p class="text-sm text-gray-600" data-lang="sec1_kriya_desc"></p>
+                </div>
+            </div>
+            <p class="text-center text-gray-700 mt-4 bg-gray-100 p-3 rounded-lg" data-lang="sec1_conclusion"></p>
+        </section>
+
+        <!-- Card 3: Source of Knowledge (Soul vs. Book) -->
+        <section class="infographic-card w-[92%] bg-white p-6 rounded-2xl shadow-lg m-3">
+            <h2 class="text-2xl font-bold text-center text-amber-700 mb-4" data-lang="sec2_title"></h2>
+            <div class="flex justify-around items-start my-4">
+                <!-- Bhav Shrut (Soul) -->
+                <div class="text-center w-1/2 px-2">
+                    <div class="icon-pulse bg-amber-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-3 border-4 border-amber-200">
+                        <!-- Person/Soul Icon -->
+                        <svg class="w-10 h-10 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-amber-800" data-lang="sec2_bhav"></h3>
+                    <p class="text-sm text-gray-600" data-lang="sec2_bhav_desc"></p>
+                </div>
+                <!-- Dravya Shrut (Book) -->
+                <div class="text-center w-1/2 px-2">
+                    <div class="icon-pulse bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-3 border-4 border-blue-200">
+                        <!-- Book Icon -->
+                        <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-blue-800" data-lang="sec2_dravya"></h3>
+                    <p class="text-sm text-gray-600" data-lang="sec2_dravya_desc"></p>
+                </div>
+            </div>
+            <p class="text-center text-gray-700 mt-4 bg-gray-100 p-3 rounded-lg" data-lang="sec2_conclusion"></p>
+        </section>
+
+        <!-- Card 4: Three Levels of Knowledge -->
+        <section class="infographic-card w-[92%] bg-white p-6 rounded-2xl shadow-lg m-3">
+            <h2 class="text-2xl font-bold text-center text-green-700 mb-5" data-lang="sec3_title"></h2>
+            
+            <!-- Level 1 -->
+            <div class="flex items-start space-x-4 mb-4">
+                <div class="flex-shrink-0 bg-green-100 text-green-700 w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-4 border-green-200">1</div>
+                <div>
+                    <h3 class="text-lg font-semibold text-green-800" data-lang="sec3_level1_title"></h3>
+                    <p class="text-gray-600" data-lang="sec3_level1_desc"></p>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="flex items-start space-x-4 mb-4">
+                <div class="flex-shrink-0 bg-green-200 text-green-800 w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-4 border-green-300">2</div>
+                <div>
+                    <h3 class="text-lg font-semibold text-green-800" data-lang="sec3_level2_title"></h3>
+                    <p class="text-gray-600" data-lang="sec3_level2_desc"></p>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="flex items-start space-x-4">
+                <div class="flex-shrink-0 bg-green-300 text-green-900 w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-4 border-green-400">3</div>
+                <div>
+                    <h3 class="text-lg font-semibold text-green-800" data-lang="sec3_level3_title"></h3>
+                    <p class="text-gray-600" data-lang="sec3_level3_desc"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card 5: The Real Goal of Jnan Panchami -->
+        <section class="infographic-card w-[92%] bg-gradient-to-br from-rose-600 to-red-700 text-white p-6 rounded-2xl shadow-xl m-3">
+            <h2 class="text-2xl font-bold text-center mb-4" data-lang="sec4_title"></h2>
+            <div class="flex">
+                <!-- What it's NOT for -->
+                <div class="w-1/2 text-center border-r border-rose-400 pr-4">
+                    <div class="mx-auto w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-2">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </div>
+                    <h3 class="font-semibold" data-lang="sec4_not"></h3>
+                    <p class="text-sm text-rose-100" data-lang="sec4_not_desc"></p>
+                </div>
+                <!-- What it IS for -->
+                <div class="w-1/2 text-center pl-4">
+                    <div class="mx-auto w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-2">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h3 class="font-semibold" data-lang="sec4_is"></h3>
+                    <p class="text-sm text-rose-100" data-lang="sec4_is_desc"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card 6: The True Worship -->
+        <section class="infographic-card w-[92%] bg-white p-6 rounded-2xl shadow-lg m-3">
+            <h2 class="text-2xl font-bold text-center text-blue-700 mb-4" data-lang="sec5_title"></h2>
+            <p class="text-center text-gray-700" data-lang="sec5_desc"></p>
+            <div class="icon-pulse mx-auto mt-4 w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center border-4 border-blue-200">
+                <!-- Praying Hands or Guru Icon -->
+                <svg class="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gray-800 text-white p-6 mt-4">
+        <div class="max-w-lg mx-auto text-center">
+            <p class="text-lg font-semibold" data-lang="footer_name"></p>
+            <p class="text-gray-400" data-lang="footer_contact"></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Language Switching -->
+    <script>
+        // Content data for all three languages
+        // Based on the synthesis of the 3 provided PDFs
+        const content = {
+            'gu': {
+                'title': 'જ્ઞાન પંચમી',
+                'subtitle': 'જ્ઞાનની આરાધનાનું પર્વ',
+                'sec1_title': 'જ્ઞાન અને ક્રિયા',
+                'sec1_jnan': 'જ્ઞાન (પાંગળું)',
+                'sec1_jnan_desc': 'માર્ગ જોઈ શકે છે, પણ ચાલી શકતું નથી.',
+                'sec1_kriya': 'ક્રિયા (આંધળી)',
+                'sec1_kriya_desc': 'ચાલી શકે છે, પણ માર્ગ જોઈ શકતી નથી.',
+                'sec1_conclusion': 'બંને સાથે મળીને જ મોક્ષનો માર્ગ પૂર્ણ બને છે.',
+                'sec2_title': 'જ્ઞાનનો સાચો સ્ત્રોત',
+                'sec2_bhav': 'ભાવ શ્રુત (આત્મા)',
+                'sec2_bhav_desc': 'સાચું જ્ઞાન આત્માનો ગુણ છે. જ્ઞાની આત્મા જ જ્ઞાનનો ધારક છે.',
+                'sec2_dravya': 'દ્રવ્ય શ્રુત (પુસ્તક)',
+                'sec2_dravya_desc': 'પુસ્તકો માત્ર જ્ઞાન પ્રાપ્તિનું સાધન છે, સ્વયં જ્ઞાન નથી.',
+                'sec2_conclusion': 'પુસ્તક કરતાં જ્ઞાની ગુરુનું મહત્વ વધારે છે, કારણ કે તેમની પાસે ભાવ શ્રુત છે.',
+                'sec3_title': 'જ્ઞાનના ત્રણ સ્તર',
+                'sec3_level1_title': '૧. વિષય-પ્રતિભાસ (માહિતી)',
+                'sec3_level1_desc': 'દા.ત: "આ મીઠાઈ છે." - આ જ્ઞાનને આધ્યાત્મિક મૂલ્ય નથી.',
+                'sec3_level2_title': '૨. આત્મ-પરિણતિમત્ (સ્વ-જાગૃતિ)',
+                'sec3_level2_desc': 'દા.ત: "આ મીઠાઈ ખાવાથી રાગ થશે અને કર્મ બંધાશે."',
+                'sec3_level3_title': '૩. તત્ત્વ-સંવેદન (અનુભૂતિ/આચરણ)',
+                'sec3_level3_desc': 'દા.ત: "તે નુકસાનકારક છે, તેથી હું તેનો ત્યાગ કરું છું."',
+                'sec4_title': 'જ્ઞાન પંચમીનો સાચો હેતુ',
+                'sec4_not': 'નહીં',
+                'sec4_not_desc': 'દુન્યવી જ્ઞાન કે પરીક્ષામાં સારા માર્ક્સ માટે.',
+                'sec4_is': 'હા',
+                'sec4_is_desc': 'આત્મ-કલ્યાણ અને મોક્ષ માર્ગ માટે.',
+                'sec5_title': 'સાચી આરાધના',
+                'sec5_desc': 'જ્ઞાનની સાચી આરાધના પુસ્તકોની પૂજા માત્ર નથી, પણ જ્ઞાની ગુરુનો વિનય કરી, તેમની પાસેથી જ્ઞાન મેળવવાનો સક્રિય પુરુષાર્થ (સ્વાધ્યાય) કરવો તે છે.',
+                'footer_name': 'મનીષ વી. શાહ',
+                'footer_contact': 'WhatsApp: 94299 26447 (વડોદરા)'
+            },
+            'hi': {
+                'title': 'ज्ञान पंचमी',
+                'subtitle': 'ज्ञान की आराधना का पर्व',
+                'sec1_title': 'ज्ञान और क्रिया',
+                'sec1_jnan': 'ज्ञान (लंगड़ा)',
+                'sec1_jnan_desc': 'मार्ग देख सकता है, पर चल नहीं सकता।',
+                'sec1_kriya': 'क्रिया (अंधी)',
+                'sec1_kriya_desc': 'चल सकती है, पर मार्ग देख नहीं सकती।',
+                'sec1_conclusion': 'दोनों साथ मिलकर ही मोक्ष का मार्ग पूर्ण बनाते हैं।',
+                'sec2_title': 'ज्ञान का सच्चा स्रोत',
+                'sec2_bhav': 'भाव श्रुत (आत्मा)',
+                'sec2_bhav_desc': ' सच्चा ज्ञान आत्मा का गुण है। ज्ञानी आत्मा ही ज्ञान का धारक है।',
+                'sec2_dravya': 'द्रव्य श्रुत (पुस्तक)',
+                'sec2_dravya_desc': 'पुस्तकें केवल ज्ञान प्राप्ति का साधन हैं, स्वयं ज्ञान नहीं हैं।',
+                'sec2_conclusion': 'पुस्तक से अधिक ज्ञानी गुरु का महत्व है, क्योंकि उनके पास भाव श्रुत है।',
+                'sec3_title': 'ज्ञान के तीन स्तर',
+                'sec3_level1_title': '१. विषय-प्रतिभास (सूचना)',
+                'sec3_level1_desc': 'उदा: "यह मिठाई है।" - इस ज्ञान का कोई आध्यात्मिक मूल्य नहीं है।',
+                'sec3_level2_title': '२. आत्म-परिणतिमत् (आत्म-जागरूकता)',
+                'sec3_level2_desc': 'उदा: "यह मिठाई खाने से राग होगा और कर्म बंधेंगे।"',
+                'sec3_level3_title': '३. तत्त्व-संवेदन (अनुभूति/आचरण)',
+                'sec3_level3_desc': 'उदा: "यह हानिकारक है, इसलिए मैं इसका त्याग करता हूँ।"',
+                'sec4_title': 'ज्ञान पंचमी का वास्तविक उद्देश्य',
+                'sec4_not': 'नहीं',
+                'sec4_not_desc': 'सांसारिक ज्ञान या परीक्षा में अच्छे अंक के लिए।',
+                'sec4_is': 'हाँ',
+                'sec4_is_desc': 'आत्म-कल्याण और मोक्ष मार्ग के लिए।',
+                'sec5_title': 'सच्ची आराधना',
+                'sec5_desc': 'ज्ञान की सच्ची आराधना केवल पुस्तकों की पूजा नहीं है, बल्कि ज्ञानी गुरु का विनय करके, उनसे ज्ञान प्राप्त करने का सक्रिय पुरुषार्थ (स्वाध्याय) करना है।',
+                'footer_name': 'मनीष वी. शाह',
+                'footer_contact': 'WhatsApp: 94299 26447 (वडोदरा)'
+            },
+            'en': {
+                'title': 'Jnan Panchami',
+                'subtitle': 'The Festival of Worshipping Knowledge',
+                'sec1_title': 'Knowledge & Action',
+                'sec1_jnan': 'Knowledge (Lame)',
+                'sec1_jnan_desc': 'It can see the path, but cannot walk on it.',
+                'sec1_kriya': 'Action (Blind)',
+                'sec1_kriya_desc': 'It can walk, but cannot see the path.',
+                'sec1_conclusion': 'Only together can they complete the path to liberation (Moksha).',
+                'sec2_title': 'The True Source of Knowledge',
+                'sec2_bhav': 'Internalized Knowledge (Soul)',
+                'sec2_bhav_desc': 'True knowledge is a quality of the soul. The enlightened soul (Gnani) is the holder of knowledge.',
+                'sec2_dravya': 'Physical Knowledge (Book)',
+                'sec2_dravya_desc': 'Books are only a tool to gain knowledge, not knowledge itself.',
+                'sec2_conclusion': 'The enlightened Guru is more important than the book, as they possess internalized knowledge (Bhav Shrut).',
+                'sec3_title': 'The Three Levels of Knowledge',
+                'sec3_level1_title': '1. Information (Vishay-Pratibhas)',
+                'sec3_level1_desc': 'e.g., "This is a sweet." - This has no spiritual value.',
+                'sec3_level2_title': '2. Self-Awareness (Atma-Parinatimat)',
+                'sec3_level2_desc': 'e.g., "Eating this sweet will cause attachment and bind karma."',
+                'sec3_level3_title': '3. Realization / Action (Tattva-Samvedan)',
+                'sec3_level3_desc': 'e.g., "It is harmful, therefore I abstain from it."',
+                'sec4_title': 'The True Goal of Jnan Panchami',
+                'sec4_not': 'NOT',
+                'sec4_not_desc': 'For worldly knowledge or good grades in exams.',
+                'sec4_is': 'YES',
+                'sec4_is_desc': 'For the welfare of the soul and the path to liberation.',
+                'sec5_title': 'The True Worship',
+                'sec5_desc': 'The true worship of knowledge isn\'t just adoring books, but actively striving (Swadhyay) to gain knowledge from an enlightened Guru with humility.',
+                'footer_name': 'Manish V. Shah',
+                'footer_contact': 'WhatsApp: 94299 26447 (Vadodara)'
+            }
+        };
+
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const textElements = document.querySelectorAll('[data-lang]');
+
+        function changeLanguage(lang) {
+            if (!content[lang]) return; // Exit if language not found
+
+            // Update all text elements
+            textElements.forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (content[lang][key]) {
+                    element.innerHTML = content[lang][key];
+                }
+            });
+
+            // Update button active state
+            langButtons.forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update the page's lang attribute for accessibility
+            document.documentElement.lang = lang;
+        }
+
+        // Add click event listeners to buttons
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                changeLanguage(btn.dataset.lang);
+            });
+        });
+
+        // Set the initial language on page load (default to Gujarati)
+        document.addEventListener('DOMContentLoaded', () => {
+            changeLanguage('gu');
+        });
+
+    </script>
+</body>
+</html>

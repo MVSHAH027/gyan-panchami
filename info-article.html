@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence of Knowledge</title>
+    <!-- Google Font Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Basic Setup --- */
+        :root {
+            --primary-color: #4a90e2; /* Bright Blue */
+            --secondary-color: #50e3c2; /* Teal Green */
+            --text-color: #333;
+            --bg-color: #f4f7f6; /* Light gray-green */
+            --card-bg: #ffffff;
+            --footer-bg: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+
+        header h1 {
+            margin: 0 0 15px 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .lang-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            font-weight: 700;
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            padding: 20px;
+        }
+
+        .section {
+            background-color: var(--card-bg);
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+        }
+
+        /* Default bullet */
+        li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 18px;
+        }
+
+        /* --- Do's and Don'ts Styling --- */
+        .dos-donts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* On larger screens, show side-by-side */
+        @media (min-width: 600px) {
+            .dos-donts {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .dos ul, .donts ul {
+            padding-top: 10px;
+        }
+
+        .dos li::before {
+            content: '✅';
+        }
+
+        .donts li::before {
+            content: '❌';
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.95rem;
+            color: #555;
+            background-color: var(--footer-bg);
+            margin-top: 20px;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header with Title and Language Buttons -->
+    <header>
+        <h1 id="page-title">જ્ઞાનનો સાર</h1>
+        <div class="lang-buttons">
+            <button class="lang-btn" data-lang="en">English</button>
+            <button class="lang-btn active" data-lang="gu">ગુજરાતી</button>
+            <button class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+    </header>
+
+    <!-- Content container that will be updated by JavaScript -->
+    <main id="content-container">
+        <!-- Content will be dynamically inserted here -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        Manish V. Shah: WhatsApp: 94299 26447: (Vadodara)
+    </footer>
+
+    <script>
+        // --- Content Database ---
+        // All text for all languages is stored here
+        const content = {
+            // English Content
+            en: {
+                title: "The Essence of Knowledge",
+                sections: [
+                    {
+                        title: "The True Nature of Knowledge",
+                        points: [
+                            "Knowledge is a quality of the soul (Atma), not just something found in books.",
+                            "Books are the physical medium (`Dravya-Shrut`), but internalized understanding is the *true* knowledge (`Bhav-Shrut`).",
+                            "Guidance from a true Guru (`Gyani`) is essential to gain correct understanding, often more so than just reading books.",
+                            "The *meaning* (`Arth`) of scriptures is more important than the *text* (`Sutra`) itself. The text is just the 'thread' that holds the 'flowers' of meaning."
+                        ]
+                    },
+                    {
+                        title: "The Path to Liberation",
+                        points: [
+                            "Liberation (Moksha) requires *both* Knowledge (`Gyan`) and Action/Conduct (`Kriya`).",
+                            "Analogy: Knowledge is the 'lame person' who can see the path, and Action is the 'blind person' who can walk. They must unite to escape the fire.",
+                            "Action without knowledge is weak, like a firefly. Knowledge gives power and direction to our actions."
+                        ]
+                    },
+                    {
+                        title: "The Three Levels of Knowledge",
+                        points: [
+                            "<b>Level 1: Information (Worldly Facts):</b> e.g., 'This is a sweet.' This has no spiritual value.",
+                            "<b>Level 2: Wisdom (Spiritual Discretion):</b> e.g., 'Eating this sweet will cause attachment and bad karma.' This is *true* spiritual knowledge.",
+                            "<b>Level 3: Embodied Knowledge (Action):</b> e.g., *Choosing not* to eat the sweet because it is bad for the soul. This is knowledge put into practice."
+                        ]
+                    },
+                    {
+                        title: "Right vs. Wrong Knowledge",
+                        points: [
+                            "Perverse or wrong knowledge (e.g., believing non-religion is religion) is the most harmful, more so than a simple *lack* of knowledge.",
+                            "Even scriptures, if read with a wrong belief or for the wrong reasons, become 'Agyan' (non-knowledge).",
+                            "True devotion (`Aradhana`) is for gaining *spiritual wisdom* (Level 2 & 3), not for worldly success (like good grades)."
+                        ]
+                    }
+                ],
+                dos_donts: {
+                    title: "Daily Do's & Don'ts",
+                    dos_title: "Do's (શું કરવું)",
+                    dos: [
+                        "Seek the guidance of a knowledgeable Guru (`Gyani`).",
+                        "Strive to gain *both* knowledge (`Gyan`) and practice right conduct (`Kriya`).",
+                        "Focus on understanding the *meaning* (`Arth`) of teachings, not just memorizing text.",
+                        "Constantly analyze how your actions affect your soul (Cultivate Level 2 Knowledge).",
+                        "Dedicate time to spiritual study (`Swadhyay`).",
+                        "Respect the wise (`Gyanis`) even more than the physical books."
+                    ],
+                    donts_title: "Don'ts (શું ન કરવું)",
+                    donts: [
+                        "Don't believe that knowledge is *only* in books.",
+                        "Don't perform rituals (`Kriya`) blindly without understanding their purpose.",
+                        "Don't confuse worldly information (Level 1) with true spiritual knowledge.",
+                        "Don't use spiritual practices (like Gyan Pancham) to pray for worldly gains.",
+                        "Don't be arrogant about your knowledge; even the wisest gurus keep learning.",
+                        "Don't promote or spread wrong/perverse knowledge (`Mithya Gyan`); it is a great sin."
+                    ]
+                }
+            },
+            // Gujarati Content
+            gu: {
+                title: "જ્ઞાનનો સાર (જ્ઞાન પંચમ)",
+                sections: [
+                    {
+                        title: "જ્ઞાનનું સાચું સ્વરૂપ",
+                        points: [
+                            "જ્ઞાન એ આત્માનો ગુણ છે, તે ફક્ત પુસ્તકોમાં જ નથી.",
+                            "પુસ્તકો ભૌતિક માધ્યમ છે ('દ્રવ્ય-શ્રુત'), જ્યારે આત્મસાત્ કરેલી સમજ એ જ *સાચું* જ્ઞાન છે ('ભાવ-શ્રુત').",
+                            "સાચી સમજ મેળવવા માટે સદ્ગુરુ ('જ્ઞાની')નું માર્ગદર્શન આવશ્યક છે, જે ઘણીવાર માત્ર પુસ્તકો વાંચવા કરતાં વધુ મહત્વનું છે.",
+                            "શાસ્ત્રોના *અર્થ* ('અર્થ')નું મહત્વ *સૂત્ર* ('લખાણ') કરતાં વધારે છે. સૂત્ર એ તો અર્થરૂપી 'ફૂલો'ને પકડી રાખનારો 'દોરો' માત્ર છે."
+                        ]
+                    },
+                    {
+                        title: "મોક્ષનો માર્ગ",
+                        points: [
+                            "મોક્ષ માટે જ્ઞાન અને ક્રિયા બન્નેની જરૂર છે.",
+                            "ઉદાહરણ: જ્ઞાન એ 'પાંગળો' માણસ છે જે રસ્તો જોઈ શકે છે, અને ક્રિયા એ 'આંધળો' માણસ છે જે ચાલી શકે છે. આગમાંથી બચવા બંનેએ એક થવું જ પડે.",
+                            "જ્ઞાન વિનાની ક્રિયા નબળી છે, આગિયા જેવી. જ્ઞાન જ આપણી ક્રિયાઓને શક્તિ અને સાચી દિશા આપે છે."
+                        ]
+                    },
+                    {
+                        title: "જ્ઞાનના ત્રણ સ્તર",
+                        points: [
+                            "<b>સ્તર ૧: માહિતી (લૌકિક જ્ઞાન):</b> ઉ.દા., 'આ મીઠાઈ છે.' આનું કોઈ આધ્યાત્મિક મૂલ્ય નથી.",
+                            "<b>સ્તર ૨: વિવેક (આત્મલક્ષી જ્ઞાન):</b> ઉ.દા., 'આ મીઠાઈ ખાવાથી મને રાગ થશે અને કર્મ બંધાશે.' આ *સાચું* આધ્યાત્મિક જ્ઞાન છે.",
+                            "<b>સ્તર ૩: આચરણ (તત્વ-સંવેદન જ્ઞાન):</b> ઉ.દા., આત્મા માટે હાનિકારક હોવાથી મીઠાઈ ન ખાવાનો *નિર્ણય* લેવો. આ જ્ઞાનને આચરણમાં મૂકવું તે છે."
+                        ]
+                    },
+                    {
+                        title: "સમ્યક્ વિ. મિથ્યા જ્ઞાન",
+                        points: [
+                            "ઊંધું કે વિપરીત જ્ઞાન (ઉ.દા., અધર્મને ધર્મ માનવો) એ જ્ઞાનના અભાવ કરતાં પણ વધુ હાનિકારક છે.",
+                            "શાસ્ત્રો પણ જો ખોટી માન્યતાથી કે ખોટા હેતુથી વાંચવામાં આવે, તો તે 'અજ્ઞાન' જ રહે છે.",
+                            "સાચી આરાધના *આધ્યાત્મિક જ્ઞાન* (સ્તર ૨ અને ૩) મેળવવા માટે છે, લૌકિક સફળતા (જેમ કે પરીક્ષામાં સારા માર્ક્સ) માટે નહીં."
+                        ]
+                    }
+                ],
+                dos_donts: {
+                    title: "રોજિંદા જીવનમાં શું કરવું અને શું ન કરવું",
+                    dos_title: "શું કરવું (Do's)",
+                    dos: [
+                        "જ્ઞાની ગુરુનું માર્ગદર્શન મેળવો.",
+                        "જ્ઞાન અને ક્રિયા બંનેને પ્રાપ્ત કરવાનો પુરુષાર્થ કરો.",
+                        "માત્ર લખાણ ગોખવાને બદલે ઉપદેશનો *અર્થ* સમજવા પર ધ્યાન કેન્દ્રિત કરો.",
+                        "તમારા કાર્યોની તમારા આત્મા પર શી અસર થાય છે તેનું સતત વિશ્લેષણ કરો (સ્તર ૨ જ્ઞાન કેળવો).",
+                        "આધ્યાત્મિક અભ્યાસ ('સ્વાધ્યાય') માટે સમય ફાળવો.",
+                        "ભૌતિક પુસ્તકો કરતાં જ્ઞાની પુરુષોનું વધુ બહુમાન કરો."
+                    ],
+                    donts_title: "શું ન કરવું (Don'ts)",
+                    donts: [
+                        "એવું ન માનો કે જ્ઞાન *માત્ર* પુસ્તકોમાં જ છે.",
+                        "હેતુ સમજ્યા વિના ધાર્મિક ક્રિયાઓ ('ક્રિયા') આંધળી રીતે ન કરો.",
+                        "લૌકિક માહિતી (સ્તર ૧) ને સાચા આધ્યાત્મિક જ્ઞાન સાથે ન ભેળવો.",
+                        "લૌકિક લાભો માટે આધ્યાત્મિક સાધના (જેમ કે જ્ઞાન પંચમ) નો ઉપયોગ ન કરો.",
+                        "તમારા જ્ઞાનનું અભિમાન ન કરો; મોટામાં મોટા જ્ઞાનીઓ પણ શીખતા રહે છે.",
+                        "ખોટા કે વિપરીત જ્ઞાન ('મિથ્યા જ્ઞાન')નો પ્રચાર ન કરો; તે મોટું પાપ છે."
+                    ]
+                }
+            },
+            // Hindi Content
+            hi: {
+                title: "ज्ञान का सार (ज्ञान पंचमी)",
+                sections: [
+                    {
+                        title: "ज्ञान का सच्चा स्वरूप",
+                        points: [
+                            "ज्ञान आत्मा का गुण है, यह केवल पुस्तकों में नहीं पाया जाता।",
+                            "पुस्तकें भौतिक माध्यम ('द्रव्य-श्रुत') हैं, जबकि आत्मसात् की गई समझ ही *सच्चा* ज्ञान ('भाव-श्रुत') है।",
+                            "सही समझ पाने के लिए सच्चे गुरु ('ज्ञानी') का मार्गदर्शन आवश्यक है, जो अक्सर केवल किताबें पढ़ने से ज़्यादा ज़रूरी है।",
+                            "शास्त्रों के *अर्थ* का महत्व *सूत्र* (लिखित पाठ) से अधिक है। सूत्र तो केवल अर्थ रूपी 'फूलों' को पिरोने वाला 'धागा' मात्र है।"
+                        ]
+                    },
+                    {
+                        title: "मोक्ष का मार्ग",
+                        points: [
+                            "मोक्ष के लिए ज्ञान और क्रिया (आचरण) दोनों की आवश्यकता होती है।",
+                            "उदाहरण: ज्ञान वह 'लंगड़ा' व्यक्ति है जो रास्ता देख सकता है, और क्रिया वह 'अंधा' व्यक्ति है जो चल सकता है। आग से बचने के लिए दोनों को एक होना ही होगा।",
+                            "ज्ञान के बिना क्रिया कमजोर है, एक जुगनू की तरह। ज्ञान ही हमारी क्रियाओं को शक्ति और सही दिशा देता है।"
+                        ]
+                    },
+                    {
+                        title: "ज्ञान के तीन स्तर",
+                        points: [
+                            "<b>स्तर १: सूचना (सांसारिक तथ्य):</b> उदा., 'यह एक मिठाई है।' इसका कोई आध्यात्मिक मूल्य नहीं है।",
+                            "<b>स्तर २: विवेक (आत्म-उन्मुख ज्ञान):</b> उदा., 'यह मिठाई खाने से मुझे राग होगा और कर्म बंधेंगे।' यह *सच्चा* आध्यात्मिक ज्ञान है।",
+                            "<b>स्तर ३: आचरण (तत्व-संवेदन ज्ञान):</b> उदा., आत्मा के लिए हानिकारक होने के कारण मिठाई न खाने का *निर्णय* लेना। यह ज्ञान को आचरण में लाना है।"
+                        ]
+                    },
+                    {
+                        title: "सम्यक् बनाम मिथ्या ज्ञान",
+                        points: [
+                            "उल्टा या विपरीत ज्ञान (उदा., अधर्म को धर्म मानना) ज्ञान के अभाव से भी अधिक हानिकारक है।",
+                            "शास्त्र भी यदि गलत मान्यता या गलत उद्देश्य से पढ़े जाएँ, तो वे 'अज्ञान' ही रहते हैं।",
+                            "सच्ची आराधना *आध्यात्मिक ज्ञान* (स्तर २ और ३) प्राप्त करने के लिए है, न कि सांसारिक सफलता (जैसे परीक्षा में अच्छे अंक) के लिए।"
+                        ]
+                    }
+                ],
+                dos_donts: {
+                    title: "दैनिक जीवन में क्या करें और क्या न करें",
+                    dos_title: "क्या करें (Do's)",
+                    dos: [
+                        "ज्ञानी गुरु का मार्गदर्शन लें।",
+                        "ज्ञान और क्रिया दोनों को प्राप्त करने का प्रयास करें।",
+                        "केवल पाठ को रटने के बजाय उपदेश के *अर्थ* को समझने पर ध्यान केंद्रित करें।",
+                        "लगातार विश्लेषण करें कि आपके कार्यों का आपकी आत्मा पर क्या प्रभाव पड़ता है (स्तर २ ज्ञान विकसित करें)।",
+                        "आध्यात्मिक अध्ययन ('स्वाध्याय') के लिए समय समर्पित करें।",
+                        "भौतिक पुस्तकों से अधिक ज्ञानियों का सम्मान करें।"
+                    ],
+                    donts_title: "क्या न करें (Don'ts)",
+                    donts: [
+                        "यह न मानें कि ज्ञान *केवल* पुस्तकों में है।",
+                        "उद्देश्य समझे बिना धार्मिक क्रियाएं ('क्रिया') आँख बंद करके न करें।",
+                        "सांसारिक सूचना (स्तर १) को सच्चे आध्यात्मिक ज्ञान के साथ भ्रमित न करें।",
+                        "सांसारिक लाभ के लिए आध्यात्मिक प्रथाओं (जैसे ज्ञान पंचमी) का उपयोग न करें।",
+                        "अपने ज्ञान पर अभिमान न करें; सबसे बड़े ज्ञानी भी सीखते रहते हैं।",
+                        "गलत या विपरीत ज्ञान ('मिथ्या ज्ञान') का प्रचार न करें; यह एक बड़ा पाप है।"
+                    ]
+                }
+            }
+        };
+
+        // --- JavaScript Functions ---
+
+        /**
+         * Renders the content for the selected language
+         * @param {string} lang - The language code (e.g., 'en', 'gu', 'hi')
+         */
+        function renderContent(lang) {
+            const data = content[lang];
+            const container = document.getElementById('content-container');
+            
+            // Set Page Title
+            document.getElementById('page-title').innerText = data.title;
+
+            let htmlString = '';
+
+            // 1. Build Sections
+            data.sections.forEach(section => {
+                htmlString += `<div class="section">`;
+                htmlString += `<h2>${section.title}</h2>`;
+                htmlString += `<ul>`;
+                section.points.forEach(point => {
+                    htmlString += `<li>${point}</li>`;
+                });
+                htmlString += `</ul></div>`;
+            });
+
+            // 2. Build Do's and Don'ts
+            htmlString += `<div class="section">`;
+            htmlString += `<h2>${data.dos_donts.title}</h2>`;
+            htmlString += `<div class="dos-donts">`;
+            
+            // Do's Column
+            htmlString += `<div class="dos">`;
+            htmlString += `<h3>${data.dos_donts.dos_title}</h3>`;
+            htmlString += `<ul>`;
+            data.dos_donts.dos.forEach(point => {
+                htmlString += `<li>${point}</li>`;
+            });
+            htmlString += `</ul></div>`;
+            
+            // Don'ts Column
+            htmlString += `<div class="donts">`;
+            htmlString += `<h3>${data.dos_donts.donts_title}</h3>`;
+            htmlString += `<ul>`;
+            data.dos_donts.donts.forEach(point => {
+                htmlString += `<li>${point}</li>`;
+            });
+            htmlString += `</ul></div>`;
+            
+            htmlString += `</div></div>`; // Close .dos-donts and .section
+
+            // Set the final HTML
+            container.innerHTML = htmlString;
+        }
+
+        /**
+         * Sets up the event listeners for the language buttons
+         */
+        function setupLangButtons() {
+            const buttons = document.querySelectorAll('.lang-btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const lang = button.dataset.lang;
+                    
+                    // Render new content
+                    renderContent(lang);
+                    
+                    // Update active class
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load Gujarati by default
+            renderContent('gu');
+            
+            // Activate the language buttons
+            setupLangButtons();
+        });
+
+    </script>
+</body>
+</html>
